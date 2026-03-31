@@ -1,0 +1,235 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+
+         <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center"> 
+                            <h2 >View & Verify Application #<span th:text="${loanapplication.id}"></span></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+        <!-- ================ contact section start ================= -->
+        <section class="contact-section">
+        <div class="row">
+ 
+    <th:block th:replace="index :: customermenu">
+</th:block>
+            <div class="col-md-9">
+            <div class="border border-primary p-3" style="width:96%;">
+                        <h3 class="border-bottom w-75">Status</h3>
+    <section>
+       <h4 th:class="${'loanstatus '+status}" th:text="${status}"></h4>
+       <br/>
+         
+                 
+       
+    </section>
+    <h3 class="border-bottom w-75">Basic Details</h3>
+    <section>
+            <div class="row">
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">First Name:</label>
+                                <label th:text="${user.firstname}" class="form-control"></label>
+                               </div>
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">Last Name:</label>
+                               
+                                <label th:text="${user.lastname}" class="form-control"></label>
+                            </div>
+                            </div>
+                        <div class="row">
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">Gender:</label> 
+							   <label  class="form-control" th:text="${user.gender=='M'?'Male':'Female'}"></label>
+					  
+                   </div>
+                    <div class="form-group col-md-6"> 
+                    
+                    <label for="">Marital status:</label>
+                     <label th:text="${user.maritalstatus}" class="form-control"></label> 
+                   </div>
+                   </div>
+                       <div class="row">
+                   <div class="form-group col-md-6"> 
+                    <label for="">Date of birth:</label>
+                      <label th:text="${user.dob}" class="form-control"></label>  
+                        </div>
+                        <div class="form-group col-md-6"> 
+                     <label for="">Email:</label>
+                      <label th:text="${user.email}" class="form-control"></label>   
+                       </div>
+                         
+                        </div>
+                        <div class="form-group">
+                           <label for="">Mobile:</label> 
+                             <label th:text="${user.mobile}" class="form-control"></label>   
+                             </div>
+                                                  <div class="row">
+                   <div class="form-group col-md-6"> 
+                    <label for="">Addresss:</label>
+                      <label th:text="${user.address}" class="form-control"></label>    
+                     <label th:each="c:${@userService.getCities()}" th:if="${c.id==user.city}" th:text="${c.name}" class="form-control"></label>    
+                      <label th:text="${user.pincode}" class="form-control"></label>    
+							   
+                   
+                   </div>
+    </section>
+    <h3 class="border-bottom w-75">Income Details</h3>
+    <section>
+       <div class="form-group"> 
+                    
+                    <label for="">Source of Income:</label>
+                  <label th:text="${sourceofincome}" class="form-control"></label>
+                   </div> 
+                    <div class="form-group"> 
+                    
+                    <label for="">Income Details(company/job details):</label>
+                     <label th:text="${incomedetails}" class="form-control"></label>
+                 
+                   </div> 
+                       <div class="form-group"> 
+                     <label for="">Annual Income <span class="amount"></span>:</label>
+                             <label th:text="${annualincome}" class="form-control"></label>
+                        </div>
+                           <div class="form-group"> 
+                     <label for="">Annual Expenses <span class="amount"></span>:</label>
+                           <label th:text="${annualdebt}" class="form-control"></label>
+                        </div>     
+                     <div class="form-group"> 
+                     <label for="">Credit Score:</label>
+                           <label th:text="${loanapplication.creditscore}" class="form-control"></label>
+                        </div>
+                        <div class="form-group"> 
+                     <label for="">DTI Ratio:</label>
+                           <label th:text="${dtiratio}" class="form-control"></label>
+                        </div>
+    </section>
+    <h3 class="border-bottom w-75">Loan Details</h3>
+    <section>
+            <div class="form-group"> 
+                    
+                    <label for="">Loan Type:</label>
+                    <label th:text="${category}" class="form-control"></label>
+                   </div> 
+                      <div class="form-group"> 
+                    
+                    <label for="">Loan Pursose:</label>
+                    <label th:text="${purpose}" class="form-control"></label>
+                   </div> 
+                    <div class="form-group"> 
+                    
+                    <label for="">Loan amount <span class="amount"></span>:</label> 
+						  <label th:text="${loanamount}" class="form-control"></label>
+                   </div> 
+                    <div class="form-group"> 
+                    
+                    <label for="">Loan Tenure in years:</label>
+                  <label th:text="${tenure}" class="form-control"></label>
+                   </div> 
+    </section>
+    <form action="/verifier/saveloanapplication" method="post" id="frmapp">
+      <h3 class="border-bottom w-75">Documents Uploaded</h3>
+    <section>
+       
+        <div class="form-group   border mb-3 p-2 " th:each="doc:${documents}"  > 
+                    
+                    <label for="" th:text="${doc.document}">:</label>
+                     <div class='form-group'>
+                  
+                 <a   class="text-success h4"  th:href="${'/home/viewloandocument/'+doc.id}" th:text="${doc.file}"></a> 
+            </div>
+             <select class="form-select" th:name="${'status'+doc.id}">
+                                <option value=1>Accepted</option>
+                                <option value=2>Rejected</option>
+                         </select>
+                   </div> 
+    </section>
+        
+                           <input type="hidden"   name="id" th:value="${loanapplication.id}">
+                            <div class="form-group"> 
+                     <label for="">Status:</label>
+                         <select class="form-select" name="status">
+                                <option value=1>Accepted</option>
+                                <option value=0>Rejected</option>
+                         </select>
+                         </div>
+                           <div class="form-group "> 
+                    <label for="">Remarks:</label>
+                     <textarea name="remarks" class="form-control" style="height:120px;" required></textarea>
+                   </div>
+        <div class="alert alert-danger" style="display:none"></div>
+        <div class="alert alert-success"  style="display:none"></div>
+        <button type="button"  class="btn btn-md btn-success mr-2" onclick="save()">update</button>
+                     </form>  
+    </div>
+</div>
+
+         
+                      
+                           </div> 
+           
+</section>
+
+        <!-- Apply Area End -->
+
+    <th:block th:replace="index :: footer">
+        </th:block>
+   <script>
+   $(function(){
+   $("#frmapp").off( "submit");
+});
+
+function save()
+	{ 
+	      var form = $("#frmapp")[0];
+	      var url = $(form).attr('action');
+	      $(form).find("button").attr('disabled',false);
+	      var fd=new FormData(form);   
+	      $.ajax({
+	             type: "POST",
+	             url: $(form).attr("action"),  
+	             data:fd , // serializes the form's elements.
+	   		    dataType: "json",
+	   		    cache : false,
+	   		    processData: false,
+	   		    contentType: false,
+	             success: function(data)
+	             {
+	   		      if(data.success)
+	                  { $("#frmapp .alert.alert-success").html(data.message).show();  
+	                  
+	                  setTimeout(function(){
+	                    document.location.href="/verifier/loanapplications"; 
+	                  },2000);
+	                  } // show response from the php script.
+	   			  else
+	   				  {
+
+	        	      $(form).find("button").attr('disabled',false);
+	   			     $("#frmapp .alert.alert-danger").html(data.message).show(); // show response from the php script.  
+	   				  }
+	   		  
+	   		      }
+	           }); 
+}
+   
+   </script>
+    </body>
+</html>

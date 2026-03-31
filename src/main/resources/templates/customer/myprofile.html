@@ -1,0 +1,158 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+
+         <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Edit Profile</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+        <!-- ================ contact section start ================= -->
+        <section class="contact-section">
+        <div class="row">
+ 
+    <th:block th:replace="index :: customermenu">
+</th:block>
+            <div class="col-md-9">
+              
+  <div class="alert  h4 text-success" role="alert"  th:if="${success}" th:text="${success}">  
+  </div>
+  <div class="alert h4 text-danger" role="alert"  th:if="${error}" th:text="${error}">  
+</div>  
+       <form name="signup" id="peditfrm" method="post" action="/customer/updateprofile"   enctype="multipart/form-data">
+ 
+             <div class="col-md-12">
+<div class="form-group">
+<label>Profile Status : </label>
+<th:block th:if="${user.status}">
+<span style="color: green">Active</span>
+</th:block>
+<th:block th:unless="${user.status}">
+<span style="color: red">Blocked</span>
+<?php }?>
+</th:block>
+</div>
+
+  
+                           <div class="row">
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">First Name:</label>
+                                <input type="text" th:value="${user.firstname}" class="form-control " name="fname" placeholder="First Name" id="name">
+                               </div>
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">Last Name:</label>
+                               
+                                <input type="text" th:value="${user.lastname}" class="form-control " name="lname" placeholder="Last Name" id="name">
+                            </div>
+                            </div>
+                        <div class="row">
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">Gender:</label>
+                    <select name="gender" class="form-control " required>
+							    <option    th:value="M" th:text="Male"  th:selected="${user.gender=='M'}">Male</option>
+							    <option    th:value="F" th:text="Female"  th:selected="${user.gender=='F'}">Female</option>
+					 </select>
+                   </div>
+                    <div class="form-group col-md-6"> 
+                    
+                    <label for="">Marital status:</label>
+                    <select name="maritalstatus" class="form-control " required>
+							    <option  th:each="c:${maritalstatuses}" th:value="${c}" th:text="${c}"  onchange="loadcities" th:selected="${user.maritalstatus==c.toString()}"></option>
+					 </select>
+                   </div>
+                   </div>
+                       <div class="row">
+                   <div class="form-group col-md-6"> 
+                    <label for="">Date of birth:</label>
+                            <input type="date"    th:value="${user.dob}"class="form-control" name="dob" id="dob">
+                        </div>
+                        <div class="form-group col-md-6"> 
+                     <label for="">Email:</label>
+                            <input type="email"    th:value="${user.email}"class="form-control" name="email" id="email" placeholder="youremailaddress@mail.com">
+                        </div>
+                         
+                        </div>
+                        <div class="form-group">
+                           <label for="">Mobile:</label> 
+                            <input type="text" disabled th:value="${user.mobile}"  aria-describedby="phoneHelpBlock" class="form-control" name="mobile" id="mobile" placeholder="Contact Number">
+                        </div>
+                                                  <div class="row">
+                   <div class="form-group col-md-6"> 
+                    <label for="">Addresss:</label>
+                     <textarea name="address" class="form-control" style="height:120px;" required th:text="${user.address}"></textarea>
+                   </div>
+                   <div class="form-group col-md-6">
+                    
+                    <label for="">City:</label>
+                    <select name="city" class="form-control " required>
+							    <option  th:each="c:${@userService.getCities()}" th:value="${c.id}" th:text="${c.name}"  onchange="loadcities" th:selected="${user.city==c.id}"></option>
+					 </select>
+                  
+                       <label for="">Pincode:</label>
+                       <input type="text" name="pincode" class="form-control" placeholder="Enter Pincode"  th:value="${user.pincode}" required>
+                   </div>
+                   
+                   </div>
+                   
+                  
+<button type="submit" name="update" class="btn btn-primary" id="submit">Update Now </button>
+</div> 
+                                    </form>
+                                    
+                                    
+                            </div>
+                        </div>
+                           </section>
+ 
+<th:block  th:replace="index :: footer">
+</th:block>
+   <script>
+   $('input[name=firstname],input[name=lastname]').on('keypress',function(event){
+		 return validatealpha(event);		 
+	 });  
+
+
+$('input[name=mobile]').on('keypress',function(event){
+	 return validatemobile(event);		 
+});	
+   $('#profileimg').change(function(){
+	   if (this.files && this.files[0]) {
+	        var reader = new FileReader();
+            if(this.files[0].size<=512000)
+            	{
+	        reader.onload = function (e) {
+	            $('#profileimgsrc').attr('src', e.target.result);
+	        }
+
+	        reader.readAsDataURL(this.files[0]);
+	    }
+            else
+            	{
+            	this.files=null;
+            	alert("File size should be below 500kb");
+	   }
+	   }
+	   
+   });
+   </script>
+   
+</body>
+</html>

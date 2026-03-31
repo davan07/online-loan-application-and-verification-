@@ -1,0 +1,118 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+
+        
+        <!-- ================ contact section start ================= -->
+        <section class="contact-section  mt-150">
+            <div class="container">
+              
+                <div class="row">
+                     <div class="error"></div>
+                     </div>
+                     
+                <div class="row">
+		<form  class="frm-mobile-verification mobileinput">
+			<div class="form-heading">Mobile Number Verification</div>
+
+			<div class="form-row">
+				<input type="number" id="mobile" class="form-input"
+					placeholder="Enter the 10 digit mobile">
+			</div>
+
+			<input type="button" class="btnSubmit" value="Send OTP"
+				onClick="sendOTP();">
+		</form>
+		<form i  class="frm-mobile-verification otpinput d-none">
+	<div class="form-row">
+		<label class="text-primary">OTP is sent to Your Mobile Number</label>		
+	</div>
+
+	<div class="form-row">
+		<input type="number"  id="mobileOtp" class="form-input" placeholder="Enter the OTP">		
+	</div>
+
+	<div class="row">
+		<input id="verify" type="button" class="btnVerify" value="Verify" onClick="verifyOTP();">		
+	</div>
+</form>
+                </div>
+            </div>
+        </section>
+        <!-- ================ contact section end ================= -->
+
+   
+    <th:block th:replace="index :: footer">
+        </th:block>
+   
+   <script>
+   
+   function sendOTP() {
+		$(".error").html("").hide();
+		var number = $("#mobile").val();
+		if (number.length == 10 && number != null) {
+			var input = {
+				"mobile" : number 
+			};
+			$.ajax({
+				url : '/home/sendotp',
+				type : 'POST',
+				data : input,
+			      dataType: "json",	
+				success : function(response) {
+					if(response.success)
+					{
+					   $(".otpinput").removeClass('d-none');
+					   $(".mobileinput").addClass('d-none');
+					}
+					else
+						$(".error").html(response.message)
+				}
+			});
+		} else {
+			$(".error").html('Please enter a valid number!')
+			$(".error").show();
+		}
+	}
+
+	function verifyOTP() {
+		$(".error").html("").hide();
+		$(".success").html("").hide();
+		var otp = $("#mobileOtp").val();
+		var number = $("#mobile").val();
+		var input = {
+			"otp" : otp ,
+			"mobile" : number 
+		};
+		if (otp.length == 6 && otp != null) {
+			$.ajax({
+				url : '/home/verifyotp',
+				type : 'POST',
+				dataType : "json",
+				data : input,
+				success : function(response) { 
+					if(response.success)
+					{
+						document.location.href="/customer/dashboard"; 
+					}
+					else
+						$(".error").html(response.message).show();
+				}
+			});
+		} else {
+			$(".error").html('You have entered wrong OTP.')
+			$(".error").show();
+		}
+	}
+   
+   </script>
+   
+    </body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+  <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Dashboard</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+<!-- ================ contact section start ================= -->
+        <section class="contact-section">
+         
+    <div class="row">
+     
+       <th:block th:replace="index :: customermenu">
+</th:block>
+       <div class="col-md-9">
+       <h2>New Callback Requests</h2>
+      
+<table id="example" class="table" cellspacing="0" width="100%" >
+
+    <thead>
+        <tr>  
+            <th>Name</th>  
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Registered Client</th> 
+            <th>Datetime</th> 
+            <th>Action</th>
+        </tr>
+    </thead>
+  
+    <tbody>
+       
+        <tr  th:each="e:${callbackrequests}"> 
+            <td class="special" th:text="${e.name}"></td> 
+            <td class="special" th:text="${e.email}"></td> 
+            <td class="special" th:text="${e.mobile}"></td> 
+            <td class="special" th:text="${e.user>0?'Yes':'No'}"></td>  
+            <td class="special" th:text="${e.creationtime}"></td>  
+            <td>
+                <a th:href="${'/admin/processcallrequest/'+e.id}" class="btn btn-info btn-sm active"><i class="fa fa-check"></i></a>
+                
+           </td> 
+        </tr>
+ 
+    </tbody>
+</table>
+      
+      
+      
+  </div>
+</div>
+</section>
+   
+    <th:block th:replace="index :: footer">
+        </th:block>
+   
+</body>
+</html>

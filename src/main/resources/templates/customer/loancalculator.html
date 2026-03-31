@@ -1,0 +1,68 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+
+         <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Loan Calulator</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+        <!-- ================ contact section start ================= -->
+        <section class="contact-section">
+        <div class="row">
+ 
+    <th:block th:replace="index :: customermenu">
+    
+</th:block>
+            <div class="col-md-9">
+              
+			<div class="row">
+				<h4>Calculate general information about a loan.</h4>
+			 
+			</div>  
+				<div class="row calculator-loan">
+
+				</div>
+ 
+			</div> 
+
+		</div>
+	</div> 
+        </section>
+        <!-- ================ contact section end ================= -->
+
+   
+    <th:block th:replace="index :: footer">
+        </th:block>
+   <script src="/assets/js/jquery.accrue.min.js"></script>
+   <script>
+   
+// start accrue.js
+   $(document).ready(function(){
+
+   	// set up normal loan calculation
+   	$(".calculator-loan").accrue();
+
+
+   
+   });
+   
+   </script>
+   
+    </body>
+</html>

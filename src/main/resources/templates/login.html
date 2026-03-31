@@ -1,0 +1,77 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+ 
+  <div class="container mt-5 ">
+				<div class="row justify-content-center">
+				
+				<div class="mt-5 mb-5  col-md-6">
+					 
+					<div class="card shadow-lg">
+						<div class="card-body p-5">
+							<h1 class="fs-4 card-title fw-bold mb-4"><span th:text="${title}"></span> Login</h1>
+							<form   action="/home/uloginauth" method="post">
+							      <input type="hidden" name="type" th:value="${type}">
+								<div class="mb-3">
+									<label class="mb-2 text-muted" for="email">Email</label>
+									<input id="username" type="email" class="form-control" name="username" value="" required autofocus>
+									 
+								</div>
+
+								<div class="mb-3">
+									<div class="mb-2 w-100">
+										<label class="text-muted" for="password">Password</label>
+										 
+									</div>
+									<input id="password" type="password" class="form-control" name="password" required>
+								    
+								</div>
+<div class="form-check">
+										<input type="checkbox" name="remember" id="remember" class="form-check-input">
+										<label for="remember" class="form-check-label">Remember Me</label>
+									</div>
+									<br/>
+								<div class="d-flex align-items-center">
+									
+									<button type="submit" class="btn btn-primary ms-auto">
+										Login
+									</button>
+								</div>
+							</form>
+							
+							     <div class="w-100">
+           <div th:if="${param.error}">
+                <div class="alert alert-danger">Invalid Username or Password</div>
+            </div>
+            <div th:if="${param.logout}">
+                <div class="alert alert-success">You have been logged out.</div>
+            </div> 
+            </div>
+             
+						</div>
+					
+					</div>
+				
+</div>
+</div>
+</div>
+
+    <th:block th:replace="index :: footer">
+        </th:block>
+ <style>
+ body{
+   background-image:url('/assets/images/admin-login.png');
+   background-size:contain;
+   background-repeat:no-repeat;
+ }
+ </style>
+</body>
+
+</html>

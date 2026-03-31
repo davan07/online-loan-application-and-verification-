@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head th:replace="admin/base :: head">
+    
+</head>
+<body>
+<th:block  th:replace="admin/base :: header">
+</th:block>
+
+ 
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+    <h4 class="h4 mt-4 ml-3">Settings</h4>
+    
+</div>
+ 
+ 
+        <div class="row pad-botm">
+            <div class="col-md-12">
+			
+			<div class="card card-info">
+ 
+<div class="card-body row">
+ 
+  <div class="alert alert-info" role="alert" style="display:none;">  
+  </div>
+  <div class="alert alert-danger" role="alert" style="display:none;">  
+</div>  
+                            <form id="frmupdate" method="post" action="/admin/updatesettings" >
+
+ 
+<div class="form-group">
+<label th:text="${amount_per_km.sdesc}"></label>
+<input class="form-control" type="number"  name="amount_per_km" th:value="${amount_per_km.sval}" autocomplete="off" required />
+</div>
+  
+           <div class="form-group">
+<label th:text="${gst.sdesc}"></label>
+<input class="form-control" type="number"  name="gst" th:value="${gst.sval}" autocomplete="off" required />
+</div>                   
+<button type="submit" name="update" class="btn btn-primary" id="submit">Update Now </button>
+
+                                    </form>
+                            </div>
+                        </div>
+                            </div>
+        </div> 
+     <!-- CONTENT-WRAPPER SECTION END-->
+
+<th:block  th:replace="admin/base :: footer">
+</th:block>
+  
+
+ 
+   <script>
+   $(function(){ 
+	   
+	   $("#frmupdate").off( "submit");
+	   $("#frmupdate").submit(function(e) {
+
+	      e.preventDefault(); // avoid to execute the actual submit of the form.
+	      
+	      var form = $(this);
+	      var url = form.attr('action'); 
+	      var data=new FormData(this); 
+	      $.ajax({
+	             type: "POST",
+	             url: $(this).attr("action"),  
+	             data:data , // serializes the form's elements.
+	             processData: false,
+	             contentType:false, 
+	   		    dataType: "json",
+	             success: function(data)
+	             {
+	            	 
+	            	 if(data.success)
+		                { $(".alert.alert-info").html(data.html).show();  } // show response from the php script.
+					  else
+					     $(".alert.alert-danger").html(data.html).show();	 
+	             
+	            	 setTimeout(function() {jQuery('.alert').hide();}, 2000);
+	   		      }
+	           });
+	   		     }); 
+   }); 
+   
+   </script>
+   
+</body>
+</html>

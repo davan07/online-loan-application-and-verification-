@@ -1,0 +1,116 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+  <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Add User</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+<!-- ================ contact section start ================= -->
+        <section class="contact-section">
+         
+    <div class="row">
+     
+       <th:block th:replace="index :: customermenu">
+</th:block>
+       <div class="col-md-9">
+                
+                <form method="post" action="/admin/users" id="frmadd" >
+                      <input type="hidden" name="action" value="add">
+                    <div class="form-group">
+                        <label for="type">Type:</label>
+                        <select class="form-select" id="type" name="type" required>  
+                              <option th:each="b:${types}" th:value="${b.name}" th:text="${b.name}"></option>
+                        </select>
+                    </div>
+                   <div class="form-group">
+                       <label for="">Name:</label>
+                       <input type="text" name="name" class="form-control" placeholder="Enter   Name" required>
+                   </div>
+                     
+                    <div class="form-group">
+                       <label for="">Email:</label>
+                       <input type="email" name="email" class="form-control" placeholder="Enter Email" required>
+                   </div>
+                    <div class="form-group">
+                       <label for="">Mobile:</label>
+                       <input type="text" name="mobile" class="form-control" placeholder="Enter Mobile" required>
+                   </div>
+                     
+                    <div class="form-group">
+                       <label for="">Password:</label>
+                       <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+                   </div>
+                   
+                   
+                              <div class="form-group">
+                   <button type="submit" name="submit"   class="btn btn-success btn-sm w-50 form-control">Save User</button> 
+                   </div>
+                   
+                   
+                        
+                         <div class="alert alert-success text-success d-none"></div>
+                            <div class="alert alert-danger text-danger d-none"></div>
+                   
+                </form><!-- end of input form -->
+ 
+            </div>
+        </div>
+</section>
+
+
+ 
+
+<th:block  th:replace="index :: footer">
+</th:block>
+    
+<script>
+$( function() {
+	  $("#frmadd").off( "submit");
+	   $("#frmadd").submit(function(e) {
+
+	      e.preventDefault(); // avoid to execute the actual submit of the form.
+
+	      var form = $(this);
+	      var url = form.attr('action');
+	      
+	      $("#frmadd .alert").addClass('d-none');
+	      var data=form.serialize(); 
+	      $.ajax({
+	             type: "POST",
+	             url: $(this).attr("action"),  
+	             data:data , // serializes the form's elements.
+	   		    dataType: "json",
+	             success: function(data)
+	             {
+	   		      if(data.success)
+	                  { $("#frmadd .alert.alert-success").html(data.message).removeClass('d-none'); document.location.href="/admin/users";} // show response from the php script.
+	   			  else
+	   				  {
+	   			     $("#frmadd .alert.alert-danger").html(data.message).removeClass('d-none'); // show response from the php script.  
+	   				  }
+	   		  
+	   		      }
+	           });
+	   		     }); 
+}); 
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+  <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Source of Income</h2>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+<!-- ================ contact section start ================= -->
+        <section class="contact-section">
+         
+    <div class="row">
+     
+       <th:block th:replace="index :: customermenu">
+</th:block>
+       <div class="col-md-9">  
+<div class="float-left w-100">
+   <a class="btn btn-md btn-success mr-2 float-right"  onclick="addpopup()"><i class="mdi mdi-buffer mr-2"></i> Add New Source</a>
+     </div>  
+        <div class="col-md-12">
+            <table id="listtab" class="table table-striped table-hover table-bordered table-sm" cellspacing="0" width="100%" style="background: white;padding: 5px">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>  
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+              
+                <tbody>
+                    
+</tbody>
+</table>
+ 
+</div>
+</div>
+</div>
+</section>
+<th:block  th:replace="index :: footer">
+</th:block>
+
+<div class="modal fade" id="addpopupModal"   aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-info">
+        <h5 class="modal-title">Add Source</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"> </button>
+      </div>
+       <form action="/admin/sourceofincome" method="post" id="frmadd">
+       <input type="hidden" name="action"  value="add">
+      <div class="modal-body">        
+            <!-- Name input-->
+                            <div class="form-group mb-3">
+                             <label for="name">Name</label> 
+                                <input class="form-control" id="name" name="name" type="text" placeholder="Enter Source Name..."  required />
+                               
+                            </div>
+                            <div class="form-group mb-3">
+                             <label for="details">Description</label> 
+                                <textarea class="form-control" id="details" name="details"   placeholder="Enter Details..."  required></textarea>
+                               
+                            </div>
+        <div class="alert alert-danger" style="display:none"></div>
+        <div class="alert alert-success"  style="display:none"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </div>
+       </form>
+    </div>
+  </div>
+</div>
+
+                    <div class="modal fade" id="editpopupModal"   aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-info">
+        <h5 class="modal-title">Edit Source</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"> </button>
+      </div>
+       <form action="/admin/sourceofincome" method="post" id="frmedit">
+       <input type="hidden" name="action"  value="edit">
+       <input type="hidden" name="id"  value="0">
+      <div class="modal-body">        
+            <!-- Name input-->
+                            <div class="form-group mb-3">
+                                <label for="name">Name</label> 
+                                <input class="form-control" id="name" name="name" type="text" placeholder="Enter Source Name..."  required />
+                    
+                            </div>
+                            <div class="form-group mb-3">
+                             <label for="details">Description</label> 
+                                <textarea class="form-control" id="details" name="details"   placeholder="Enter Details..."  required></textarea>
+                               
+                            </div>
+        <div class="alert alert-danger" style="display:none"></div>
+        <div class="alert alert-success"  style="display:none"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Update</button>
+      </div>
+       </form>
+    </div>
+  </div>
+</div>
+
+
+        <div class="modal fade" id="deletepopupModal"   aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-info">
+        <h5 class="modal-title">Delete Source</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"> </button>
+      </div>
+       <form action="/admin/sourceofincome" method="post" id="frmdelete">
+       <input type="hidden" name="action"  value="delete">
+       <input type="hidden" name="id"  value="0">
+      <div class="modal-body">        
+            <!-- Name input-->
+                            <div class="form-group mb-3">
+                                  Are you sure to delete '<span class="cname"></span>'? 
+                            </div>
+        <div class="alert alert-danger" style="display:none"></div>
+        <div class="alert alert-success"  style="display:none"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+        <button type="submit" class="btn btn-primary">Yes</button>
+      </div>
+       </form>
+    </div>
+  </div>
+</div>
+
+
+     <script>
+   var dtable;
+    
+    function addpopup()
+    {  
+
+        $("#frmadd .alert").hide();
+  	  jQuery('#addpopupModal').modal('show');
+  	   
+    }
+    $( function() {
+  	  $("#frmadd").off( "submit");
+  	   $("#frmadd").submit(function(e) {
+
+  	      e.preventDefault(); // avoid to execute the actual submit of the form.
+
+  	      var form = $(this);
+  	      var url = form.attr('action');
+  	      
+  	      $("#frmadd .alert").hide();
+  	      var data=form.serialize(); 
+  	      $.ajax({
+  	             type: "POST",
+  	             url: $(this).attr("action"),  
+  	             data:data , // serializes the form's elements.
+  	   		    dataType: "json",
+  	             success: function(data)
+  	             {
+  	   		      if(data.success)
+  	                  { $("#frmadd .alert.alert-success").html(data.message).show();  $("#frmadd")[0].reset(); loaddata();} // show response from the php script.
+  	   			  else
+  	   				  {
+  	   			     $("#frmadd .alert.alert-danger").html(data.message).show(); // show response from the php script.  
+  	   				  }
+  	   		  
+  	   		      }
+  	           });
+  	   		     }); 
+  	   $("#frmedit").off( "submit");
+  	   $("#frmedit").submit(function(e) {
+
+  	      e.preventDefault(); // avoid to execute the actual submit of the form.
+
+  	      var form = $(this);
+  	      var url = form.attr('action');
+  	      
+  	      $("#frmedit .alert").hide();
+  	      var data=form.serialize(); 
+  	      $.ajax({
+  	             type: "POST",
+  	             url: $(this).attr("action"),  
+  	             data:data , // serializes the form's elements.
+  	   		    dataType: "json",
+  	             success: function(data)
+  	             {
+  	   		      if(data.success)
+  	                  { $("#frmedit .alert.alert-success").html(data.message).show();  loaddata();} // show response from the php script.
+  	   			  else
+  	   				  {
+  	   			     $("#frmedit .alert.alert-danger").html(data.message).show(); // show response from the php script.  
+  	   				  }
+  	   		   
+  	   		      }
+  	           });
+  	   		     }); 
+  	   
+  	   $("#frmdelete").off( "submit");
+  	   $("#frmdelete").submit(function(e) {
+
+  	      e.preventDefault(); // avoid to execute the actual submit of the form.
+
+  	      var form = $(this);
+  	      var url = form.attr('action');
+  	      
+  	      $("#frmdelete .alert").hide();
+  	      var data=form.serialize(); 
+  	      $.ajax({
+  	             type: "POST",
+  	             url: $(this).attr("action"),  
+  	             data:data , // serializes the form's elements.
+  	   		    dataType: "json",
+  	             success: function(data)
+  	             {
+  	   		      if(data.success)
+  	                  { $("#frmdelete .alert.alert-success").html(data.message).show(); } // show response from the php script.
+  	   			  else
+  	   				  {
+  	   			     $("#frmdelete .alert.alert-danger").html(data.message).show(); // show response from the php script.  
+  	   				  }
+  	   		   loaddata();
+  	   		      }
+  	           });
+  	   		     }); 
+  	   loaddata();
+    });
+    
+    function loaddata()
+    { 
+    	 if(dtable!=null) $('#listtab').DataTable().clear().destroy();
+        $.ajax({
+               type: "POST",
+               url: "/admin/sourceofincome",  
+               data:{action:"readall"} , // serializes the form's elements.
+     		    dataType: "json",
+               success: function(data)
+               {
+     		        if(data.success)
+     		        	{
+     		        	$("#listtab tbody").html("<h2>Loading.........</h2>");
+     		        	var strhtml=""
+     		        	data=data.data;
+     		        	  for(var i=0;i<data.length;i++)
+     		        		  {
+     		        		     strhtml+="<tr>";
+     		        		     strhtml+="<td>"+data[i].name+"</td>"; 
+     		        		      strhtml+="<td><a href='#' onclick='editpopup(this)'  data-id='"+data[i].id+"' class='btn btn-info btn-sm active'><i class='fa fa-pencil'></i></a>";
+     		        		     strhtml+=" <a href='#' onclick='deletepopup(this)'  data-id='"+data[i].id+"' class='btn btn-danger btn-sm active'><i class='fa fa-trash'></i></a></td>";
+     		        		     strhtml+="</tr>";
+     		        		  }
+     		        	$("#listtab tbody").html(strhtml); 
+     		        	dtable=$('#listtab').DataTable();  
+     		        	}
+     		      }
+             });
+    }
+    function editpopup(ele)
+    { 
+        var id=$(ele).attr("data-id");
+        
+        $.ajax({
+               type: "POST",
+               url: "/admin/sourceofincome",  
+               data:{action:"read",id:id} , // serializes the form's elements.
+     		    dataType: "json",
+               success: function(data)
+               {
+     		        if(data.success)
+     		        	{
+     		        	data=data.data;
+     		        	 $("#frmedit [name=name]").val(data.name);
+     		        	 $("#frmedit [name=details]").val(data.description);
+     		        	 $("#frmedit [name=id]").val(data.id); 
+     		             $("#frmedit .alert").hide();
+     		 	         jQuery('#editpopupModal').modal('show');
+     		        	}
+     		        else
+     		        	alert(data.message);
+     		      }
+             });
+    }
+    function deletepopup(ele)
+    { 
+        var id=$(ele).attr("data-id");
+        
+        $.ajax({
+               type: "POST",
+               url: "/admin/sourceofincome",  
+               data:{action:"read",id:id} , // serializes the form's elements.
+     		    dataType: "json",
+               success: function(data)
+               {
+     		        if(data.success)
+     		        	{
+     		        	data=data.data;
+     		        	 $("#frmdelete .cname").html(data.name);
+     		        	 $("#frmdelete [name=id]").val(data.id); 
+     		             $("#frmdelete .alert").hide();
+     		 	         jQuery('#deletepopupModal').modal('show');
+     		        	}
+     		        else
+     		        	alert(data.message);
+     		      }
+             });
+    }
+</script>
+
+</body>
+</html>

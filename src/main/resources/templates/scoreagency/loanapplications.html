@@ -1,0 +1,85 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+  <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Loan applications</h2>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+<!-- ================ contact section start ================= -->
+        <section class="contact-section">
+         
+    <div class="row">
+     
+       <th:block th:replace="index :: customermenu">
+</th:block>
+       <div class="col-md-9">  
+ 
+        <div class="col-md-12">
+            <table id="listtab" class="table table-striped table-hover table-bordered table-sm" cellspacing="0" width="100%" style="background: white;padding: 5px">
+
+                <thead>
+                    <tr>
+                        <th>App.No</th>  
+                        <th>Category</th>  
+                        <th>Loan Amount</th>  
+                        <th>Status</th>  
+                        <th>Created</th>  
+                        <th>Updated</th>  
+                        <th>Actions</th>
+                    </tr>
+                </thead> 
+                <tbody>
+                <tr th:each="app:${applications}">
+                <td th:text="${app.id}"></td>
+                <td th:text="${app.category}"></td>
+                <td th:text="${app.loanamount}"></td>
+                <td th:class="${'loanstatus '+app.sstatus}" th:text="${app.sstatus}"></td>
+                <td th:text="${app.creationtime}"></td>
+                <td th:text="${app.updationtime}"></td> 
+                <td>
+              
+     		        		     <th:block th:if="${app.status!=-2}">             
+                 <a th:href="${'/scoreagency/viewapplication/'+app.id}"  class='btn btn-info btn-sm active'><i class='fa fa-eye'></i></a>  
+     		        		     </th:block>
+     		        		     </td>
+                </tr>
+                    
+</tbody>
+</table>
+ 
+</div>
+</div>
+</div>
+</section>
+<th:block  th:replace="index :: footer">
+</th:block>
+ 
+<script>
+  
+    $(document).ready(function() {
+        $('#listtab').DataTable(); 
+    });
+   </script>
+ 
+
+ 
+
+</body>
+</html>

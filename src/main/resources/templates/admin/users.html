@@ -1,0 +1,85 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+  <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Users</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+<!-- ================ contact section start ================= -->
+        <section class="contact-section">
+         
+    <div class="row">
+     
+       <th:block th:replace="index :: customermenu">
+</th:block>
+       <div class="col-md-9">
+    <div class="float-left w-100">
+            <a class="btn btn-md btn-success float-right"   href="/admin/usersadd"><i class="mdi mdi-account-plus mr-2"></i> Add New User</a>
+         
+ </div>
+<table id="example" class="table table-striped table-hover table-bordered table-sm" cellspacing="0" width="100%" style="background: white;padding: 0 5px;">
+
+    <thead>
+        <tr> 
+            <th>Full name</th>
+            <th>Email</th> 
+            <th>Type</th>
+            <th>Date Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    
+    <tbody>
+ 
+       
+        <tr th:each="user:${users}" th:class="${user.status==1?'active':'inactive'}">
+                <td class="special" th:text="${user.name }"></td>
+            <td class="special" th:text="${user.email}"></td> 
+            <td class="special" th:text="${user.type}"></td> 
+            <td class="special" th:text="${user.creationtime}"></td>  
+            <td>
+                <a th:href="${'/admin/usersedit/'+user.id}" class="btn btn-info btn-sm" data-toggle="tooltip" data-placement="top" title="
+                    Edit This User"><i class="fa fa-pencil"></i></a>
+
+             </td>
+        </tr>
+  
+ 
+</tbody>
+</table>
+</div>
+
+</div>
+</section>
+
+
+
+<th:block  th:replace="index:: footer">
+</th:block>
+   
+<script>
+  
+    $(document).ready(function() {
+        $('#example').DataTable(); 
+    });
+    
+</script>
+
+</body>
+</html>

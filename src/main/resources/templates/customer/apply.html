@@ -1,0 +1,286 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+
+         <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2  th:unless="${loanapplication.category!=0}">New Application</h2>
+                            <h2  th:if="${loanapplication.category!=0}">Edit Application #<span th:text="${loanapplication.id}"></span></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+        <!-- ================ contact section start ================= -->
+        <section class="contact-section">
+        <div class="row">
+ 
+    <th:block th:replace="index :: customermenu">
+</th:block>
+            <div class="col-md-9">
+                      <form action="/customer/saveloanapplication" method="post" id="frmapp">
+                      <input type="hidden"  th:if="${loanapplication.category!=0}" name="id" th:value="${loanapplication.id}">
+                      <div id="loanappwizard">
+    <h3>Basic Details</h3>
+    <section>
+            <div class="row">
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">First Name:</label>
+                                <label th:text="${user.firstname}" class="form-control"></label>
+                               </div>
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">Last Name:</label>
+                               
+                                <label th:text="${user.lastname}" class="form-control"></label>
+                            </div>
+                            </div>
+                        <div class="row">
+                   <div class="form-group col-md-6"> 
+                    
+                    <label for="">Gender:</label> 
+							   <label  class="form-control" th:text="${user.gender=='M'?'Male':'Female'}"></label>
+					  
+                   </div>
+                    <div class="form-group col-md-6"> 
+                    
+                    <label for="">Marital status:</label>
+                     <label th:text="${user.maritalstatus}" class="form-control"></label> 
+                   </div>
+                   </div>
+                       <div class="row">
+                   <div class="form-group col-md-6"> 
+                    <label for="">Date of birth:</label>
+                      <label th:text="${user.dob}" class="form-control"></label>  
+                        </div>
+                        <div class="form-group col-md-6"> 
+                     <label for="">Email:</label>
+                      <label th:text="${user.email}" class="form-control"></label>   
+                       </div>
+                         
+                        </div>
+                        <div class="form-group">
+                           <label for="">Mobile:</label> 
+                             <label th:text="${user.mobile}" class="form-control"></label>   
+                             </div>
+                                                  <div class="row">
+                   <div class="form-group col-md-6"> 
+                    <label for="">Addresss:</label>
+                      <label th:text="${user.address}" class="form-control"></label>    
+                     <label th:each="c:${@userService.getCities()}" th:if="${c.id==user.city}" th:text="${c.name}" class="form-control"></label>    
+                      <label th:text="${user.pincode}" class="form-control"></label>    
+							   
+                   
+                   </div>
+    </section>
+    <h3>Income Details</h3>
+    <section>
+       <div class="form-group"> 
+                    
+                    <label for="">Source of Income:</label>
+                    <select name="sourceofincome" class="form-control " required>
+									    <option  th:each="c:${sourceofincome}" th:value="${c.id}" th:text="${c.name}" ></option>
+			
+					 </select>
+                   </div> 
+                    <div class="form-group"> 
+                    
+                    <label for="">Income Details(company/job details):</label>
+                        <textarea name="incomedetails" class="form-control" style="height:120px;" required></textarea>
+                 
+                   </div> 
+                       <div class="form-group"> 
+                     <label for="">Annual Income <span class="amount"></span>:</label>
+                            <input type="number"    class="form-control" name="annualincome" id="annualincome">
+                        </div>
+                           <div class="form-group"> 
+                     <label for="">Annual Expenses <span class="amount"></span>:</label>
+                            <input type="number"    class="form-control" name="anualdebt" id="anualdebt">
+                        </div>
+    </section>
+    <h3>Loan Details</h3>
+    <section>
+            <div class="form-group"> 
+                    
+                    <label for="">Loan Type:</label>
+                    <select name="category" class="form-control" onloade="loadfileuploads(this.value)"  onchange="loadfileuploads(this.value)" required> 
+				          <option  th:each="c:${categories}" th:data-ir="${c.interestrate}" th:value="${c.id}" th:text="${c.name}" ></option>
+			
+					 </select>
+                   </div> 
+                      <div class="form-group"> 
+                    
+                    <label for="">Loan Pursose:</label>
+                    <select name="purpose" class="form-control " required>
+									    <option  th:each="c:${purposeofloan}" th:value="${c.id}" th:text="${c.name}" ></option>
+			
+					 </select>
+                   </div> 
+                    <div class="form-group"> 
+                    
+                    <label for="">Loan amount <span class="amount"></span>:</label> 
+								  <input type="number"    class="form-control" name="loanamount" id="loanamount"> 
+                   </div> 
+                    <div class="form-group"> 
+                    
+                    <label for="">Loan Tenure in years:</label>
+                   <input type="number"    class="form-control" name="tenure" id="tenure">
+                   </div> 
+    </section>
+      <h3>Documents Upload</h3>
+    <section>
+       <h4>File(s) should be pdf/image and below 1MB</h4>
+        <div class="form-group fileupload border mb-3 p-2 d-none" th:each="doc:${documents}" th:data-cats="${doc.categories}" th:id="${'fileupload'+doc.id}" > 
+                    
+                    <label for="" th:text="${doc.name}">:</label>
+                     <div class='form-group'>
+                <label>File</label>
+                <input class='form-control' accept="image/*,application/pdf" type='file' value='' th:name="${'file'+doc.id}" th:id="${'file'+doc.id}" autocomplete=off required/>
+              <th:block th:each="d:${loandocs}">
+                 <a th:if="${doc.id==d.document}"  class="text-success h4"  th:href="${'/home/viewloandocument/'+d.id}" th:text="${d.filename}"></a>
+            </th:block>
+            </div>
+                   </div> 
+    </section>
+      <h3>Final</h3>
+    <section>
+       <h4>Confirm And Submit the following details</h4>
+       <table class="table">
+          <tr><th>Loan Type</th><td id="thtype"></td></tr> 
+          <tr><th>Loan Amount</th><td class="amount" id="thamount"></td></tr>
+          <tr><th>Loan Tenure(in years)</th><td id="thtenure"></td></tr>
+          <tr><th>Loan Interest Rates</th><td id="thinterestrate"></td></tr>
+          <tr><th colspan=2><a target="_blank" class="text-primary h6" href="/customer/loancalculator">For more EMI calculations click here</a></th></tr>
+       </table>
+    </section>
+</div>
+
+        <div class="alert alert-danger" style="display:none"></div>
+        <div class="alert alert-success"  style="display:none"></div>
+                      
+<div class="form-group d-flex justify-content-center">
+        <button type="button"  class="btn btn-md btn-success mr-2" onclick="saveexit(0)">Save & Exit</button>
+        <button type="button"  class="btn btn-md btn-success mr-2" onclick="saveexit(1)">Save & Submit for Process</button>
+</div>
+
+                      </form>
+                           </div>
+                </div>
+           
+</section>
+        <!-- Apply Area End -->
+
+    <th:block th:replace="index :: footer">
+        </th:block>
+  <script src="/assets/js/jquery.steps.min.js"></script>
+        <script th:inline="javascript">
+/*<![CDATA[*/
+        $(function(){
+        	
+        	
+        	
+        	if([[${loanapplication.category}]]!=0)
+        	{
+        		$(document).ready(function(){
+              	  $("[name=category]").val([[${loanapplication.category}]]);	
+              	  $("[name=incomedetails]").val([[${loanapplication.incomedetails}]]);	
+              	  $("[name=annualincome]").val([[${loanapplication.annualincome}]]);	
+              	  $("[name=sourceofincome]").val([[${loanapplication.sourceofincome}]]);	
+              	  $("[name=anualdebt]").val([[${loanapplication.anualdebt}]]);	
+              	  $("[name=purpose]").val([[${loanapplication.purpose}]]);	 
+              	  $("[name=loanamount]").val([[${loanapplication.loanamount}]]);	
+              	  $("[name=tenure]").val([[${loanapplication.tenure}]]);	
+                  loadfileuploads('[[${loanapplication.category}]]');	 
+              	});
+        	}
+        	
+        	$("#loanappwizard").steps({
+    headerTag: "h3",
+    bodyTag: "section",
+    transitionEffect: "slideLeft",
+    autoFocus: true,
+    onStepChanging: function (event, currentIndex, newIndex)
+    {
+        // Allways allow step back to the previous step even if the current step is not valid!
+        if (newIndex==4)
+        {
+            $("#thtype").html($('[name=category] option:selected').text());
+            $("#thamount").html($('[name=loanamount]').val());
+            $("#thtenure").html($('[name=tenure]').val());
+            $("#thinterestrate").html($('[name=category] option:selected').attr('data-ir')+"%");
+        }
+        
+        return true;
+ 
+    }
+});
+        	 $("#frmapp").off( "submit");
+        });
+        
+        function saveexit(submit)
+        	{ 
+        	      var form = $("#frmapp")[0];
+        	      var url = $(form).attr('action');
+        	      $(form).find("button").attr('disabled',false);
+        	      var fd=new FormData(form);  
+        	      fd.append('submit',submit);
+        	      $.ajax({
+        	             type: "POST",
+        	             url: $(form).attr("action"),  
+        	             data:fd , // serializes the form's elements.
+        	   		    dataType: "json",
+        	   		    cache : false,
+        	   		    processData: false,
+        	   		    contentType: false,
+        	             success: function(data)
+        	             {
+        	   		      if(data.success)
+        	                  { $("#frmapp .alert.alert-success").html(data.message).show();  
+        	                  
+        	                  setTimeout(function(){
+        	                    document.location.href="/customer/loanapplications"; 
+        	                  },2000);
+        	                  } // show response from the php script.
+        	   			  else
+        	   				  {
+
+        	        	      $(form).find("button").attr('disabled',false);
+        	   			     $("#frmapp .alert.alert-danger").html(data.message).show(); // show response from the php script.  
+        	   				  }
+        	   		  
+        	   		      }
+        	           }); 
+        }
+        
+        
+        function loadfileuploads(cat)
+        {
+        	$(".fileupload").each(function(){
+        		if($(this).attr('data-cats'))
+        			{
+        		var cats=$(this).attr('data-cats').split(",");
+        		if(cats.indexOf(cat)>-1)
+        			$(this).removeClass('d-none');
+        		else
+        			$(this).addClass('d-none');
+        			}
+        	});
+        }
+        
+        /*]]>*/
+        </script>
+    </body>
+</html>

@@ -1,0 +1,792 @@
+<!doctype html>
+<html class="no-js">
+    <head th:fragment="head">
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Online loan application and verification</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1"> 
+		<link rel="shortcut icon" type="image/x-icon" href="/assets/img/logo/logo.png">
+
+		<!-- CSS here -->
+            <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+            <link rel="stylesheet" href="/assets/css/owl.carousel.min.css">
+            <link rel="stylesheet" href="/assets/css/slicknav.css">
+            <link rel="stylesheet" href="/assets/css/flaticon.css">
+            <link rel="stylesheet" href="/assets/css/animate.min.css">
+            <link rel="stylesheet" href="/assets/css/magnific-popup.css">
+            <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css">
+            <link rel="stylesheet" href="/assets/css/themify-icons.css">
+            <link rel="stylesheet" href="/assets/css/slick.css">
+            <link rel="stylesheet" href="/assets/css/nice-select.css">
+            <link rel="stylesheet" href="/assets/css/dataTables.bootstrap4.min.css">
+            <link rel="stylesheet" href="/assets/css/style.css">
+   </head>
+
+   <body>
+   <th:block th:fragment="header">
+    <!-- Preloader Start -->
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="/assets/img/logo/logo.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Preloader Start -->
+    <header>
+        <!-- Header Start -->
+        <div class="header-area header-transparent">
+                <div class="main-header  header-sticky">
+                    <div class="container-fluid">
+                        <div class="row align-items-center">
+                            <!-- Logo -->
+                            <div class="col-md-4">
+                                <div class="logo">
+                                    <a href="/"><img src="/assets/img/logo/logo.png" style="width:100px;height:100px;float:left;" alt=""> 
+                                        <h5 class="float-left p-3 font-weight-bold">Online loan application <br/>and verification</h5>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                            <div class="menu-main d-flex align-items-center justify-content-end">
+                                <!-- Main-menu -->
+                                <div class="main-menu f-right d-none d-lg-block">
+                                    <nav> 
+                                        <ul id="navigation"  th:with="path=${#ctx.springRequestContext.requestUri}">  
+                                            <li th:class="${(#strings.contains(path,'/home') and #strings.length(path)==5?'active':'')}"><a href="/">Home</a></li>
+                                            <li th:class="${(#strings.contains(path,'/home/about')?'active':'')}"><a href="/home/about">About</a></li>
+                                            <li th:class="${(#strings.contains(path,'/home/services')?'active':'')}"><a href="/home/services">Services</a></li> 
+                                            <li th:class="${(#strings.contains(path,'/home/contact')?'active':'')}"><a href="/home/contact">Contact</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                                <div  sec:authorize="!isAuthenticated()"  class="header-right-btn f-right d-none d-lg-block">
+                                    <a href="/login/customer" class="btn header-btn">Customer Login</a> 	
+                                </div>
+                                <div class="mv_model_btn">
+		<a href="javascript:;" class="call_back" data-toggle="modal" data-target="#myModal"><i class="fa fa-phone"
+				aria-hidden="true"></i></a>
+	</div>
+	
+                                
+                            </div>
+                            </div>   
+                            <!-- Mobile Menu -->
+                            <div class="col-12">
+                                <div class="mobile_menu d-block d-lg-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <!-- Header End -->
+    </header>
+    <main> 
+</th:block>
+ <th:block th:fragment="customermenu">
+        <th:block  sec:authorize="hasAuthority('CUSTOMER')"  th:with="path=${#ctx.springRequestContext.requestUri}">
+        <aside   th:class="${#strings.contains(path,'/home')?'col-md-3 d-none':'col-md-3'}">
+  <!--   SIDEBAR   -->
+  <ul class="list-group customermenu">
+    <li  th:class="${(#strings.contains(path,'/customer/dashboard')?'list-group-item active':'list-group-item')}"><a  href="/customer/dashboard">Dashboard</a></li>
+    <li  th:class="${(#strings.contains(path,'/customer/loanapplications')?'list-group-item active':'list-group-item')}"><a href="/customer/loanapplications">Loan Applications</a></li>
+    <li  th:class="${(#strings.contains(path,'/customer/loanpayment')?'list-group-item active':'list-group-item')}"><a  href="/customer/loanrepayment">Loan Repayment</a></li>
+    <li  th:class="${(#strings.contains(path,'/customer/loancalculator')?'list-group-item active':'list-group-item')}"><a href="/customer/loancalculator">Loan Calculator</a></li>
+    <li  th:class="${(#strings.contains(path,'/customer/editprofile')?'list-group-item active':'list-group-item')}"><a  href="/customer/editprofile"> Edit Profile </a></li> 
+    <li><a class="btn btn-light btn-block" href="/logout"> <i class="fa fa-power-off"></i> <span class="text">Log out</span> </a></li>
+  </ul> 
+  <!--   SIDEBAR .//END   -->
+</aside>
+        </th:block>
+          <th:block   sec:authorize="hasAuthority('ADMIN')"  th:with="path=${#ctx.springRequestContext.requestUri}">
+        <aside  th:class="${#strings.contains(path,'/home')?'col-md-3 d-none':'col-md-3'}">
+  <!--   SIDEBAR   -->
+  <ul class="list-group customermenu">
+    <li   th:class="${(#strings.contains(path,'/admin/dashboard')?'list-group-item active':'list-group-item')}"><a href="/admin/dashboard">Dashboard</a></li>
+    <li   th:class="${(#strings.contains(path,'/admin/documents')?'list-group-item active':'list-group-item')}"><a href="/admin/documents">Loan Documents</a></li>
+    <li  th:class="${(#strings.contains(path,'/admin/categorie')?'list-group-item active':'list-group-item')}"><a href="/admin/categories">Loan Categories</a></li>
+    <li   th:class="${(#strings.contains(path,'/admin/purposeofloan')?'list-group-item active':'list-group-item')}"><a  href="/admin/purposeofloan">Loan Pusposes</a></li> 
+    <li   th:class="${(#strings.contains(path,'/admin/sourceofincome')?'list-group-item active':'list-group-item')}"><a  href="/admin/sourceofincome">Source of Income</a></li> 
+    <li   th:class="${(#strings.contains(path,'/admin/users')?'list-group-item active':'list-group-item')}"><a  href="/admin/users"> Admin Users </a></li> 
+    <li   th:class="${(#strings.contains(path,'/admin/contactus')?'list-group-item active':'list-group-item')}"><a  href="/admin/contactus"> Contactus Submissions </a></li> 
+  <li><a class="btn btn-light btn-block" href="/logout"> <i class="fa fa-power-off"></i> <span class="text">Log out</span> </a></li>
+  </ul> 
+  </aside>
+      </th:block>
+  <th:block  sec:authorize="hasAuthority('SCOREAGENCY')"  th:with="path=${#ctx.springRequestContext.requestUri}">
+        <aside   th:class="${#strings.contains(path,'/home')?'col-md-3 d-none':'col-md-3'}">
+  <!--   SIDEBAR   -->
+  <ul class="list-group customermenu">
+    <li  th:class="${(#strings.contains(path,'/scoreagency/dashboard')?'list-group-item active':'list-group-item')}"><a  href="/scoreagency/dashboard">Dashboard</a></li>
+    <li  th:class="${(#strings.contains(path,'/scoreagency/loanapplications')?'list-group-item active':'list-group-item')}"><a href="/scoreagency/loanapplications">Loan Applications</a></li>
+      <li><a class="btn btn-light btn-block" href="/logout"> <i class="fa fa-power-off"></i> <span class="text">Log out</span> </a></li>
+       </ul>
+  
+  <!--   SIDEBAR .//END   -->
+</aside>
+        </th:block>
+        <th:block  sec:authorize="hasAuthority('VERIFIER')"  th:with="path=${#ctx.springRequestContext.requestUri}">
+        <aside   th:class="${#strings.contains(path,'/home')?'col-md-3 d-none':'col-md-3'}">
+  <!--   SIDEBAR   -->
+  <ul class="list-group customermenu">
+    <li  th:class="${(#strings.contains(path,'/verifier/dashboard')?'list-group-item active':'list-group-item')}"><a  href="/verifier/dashboard">Dashboard</a></li>
+    <li  th:class="${(#strings.contains(path,'/verifier/loanapplications')?'list-group-item active':'list-group-item')}"><a href="/verifier/loanapplications">Loan Applications</a></li>
+      <li><a class="btn btn-light btn-block" href="/logout"> <i class="fa fa-power-off"></i> <span class="text">Log out</span> </a></li>
+       </ul>
+  
+  <!--   SIDEBAR .//END   -->
+</aside>
+        </th:block>
+         <th:block  sec:authorize="hasAuthority('APPROVER')"  th:with="path=${#ctx.springRequestContext.requestUri}">
+        <aside   th:class="${#strings.contains(path,'/home')?'col-md-3 d-none':'col-md-3'}">
+  <!--   SIDEBAR   -->
+  <ul class="list-group customermenu">
+    <li  th:class="${(#strings.contains(path,'/approver/dashboard')?'list-group-item active':'list-group-item')}"><a  href="/approver/dashboard">Dashboard</a></li>
+    <li  th:class="${(#strings.contains(path,'/approver/loanapplications')?'list-group-item active':'list-group-item')}"><a href="/approver/loanapplications">Loan Applications</a></li>
+      <li><a class="btn btn-light btn-block" href="/logout"> <i class="fa fa-power-off"></i> <span class="text">Log out</span> </a></li>
+       </ul>
+  
+  <!--   SIDEBAR .//END   -->
+</aside>
+        </th:block>
+       </th:block>
+  
+   
+  <!--   SIDEBAR .//END   -->
+ 
+    
+        <!-- slider Area Start-->
+        <div class="slider-area slider-height" data-background="/assets/img/hero/h1_hero.jpg">
+            <div class="slider-active">
+                <!-- Single Slider -->
+                <div class="single-slider">
+                    <div class="slider-cap-wrapper">
+                        <div class="hero__caption">
+                            <p data-animation="fadeInLeft" data-delay=".2s">Achieve your financial goal</p>
+                            <h1 data-animation="fadeInLeft" data-delay=".5s">Small Business Loans For Daily Expenses.</h1>
+                            <!-- Hero Btn -->
+                            <a href="/client/apply" class="btn hero-btn" data-animation="fadeInLeft" data-delay=".8s">Apply for Loan</a>
+                        </div>
+                        <div class="hero__img">
+                            <img src="/assets/img/hero/hero_img.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+                <!-- Single Slider -->
+                <div class="single-slider">
+                    <div class="slider-cap-wrapper">
+                        <div class="hero__caption">
+                            <p data-animation="fadeInLeft" data-delay=".2s">Achieve your financial goal</p>
+                            <h1 data-animation="fadeInLeft" data-delay=".5s">Small Business Loans For Daily Expenses.</h1>
+                            <!-- Hero Btn -->
+                            <a href="/client/apply" class="btn hero-btn" data-animation="fadeInLeft" data-delay=".8s">Apply for Loan</a>
+                        </div>
+                        <div class="hero__img">
+                            <img src="/assets/img/hero/hero_img2.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- slider-footer Start -->
+            <div class="slider-footer section-bg d-none d-sm-block">
+                <div class="footer-wrapper">
+                    <!-- single -->
+                    <div class="single-caption">
+                        <div class="single-img">
+                            <img src="/assets/img/hero/hero_footer.png" alt="">
+                        </div>
+                    </div>
+                    <!-- single -->
+                    <div class="single-caption">
+                        <div class="caption-icon">
+                            <span class="flaticon-clock"></span>
+                        </div>
+                        <div class="caption">
+                            <p>Quick & Easy Loan</p>
+                            <p>Approvals</p>
+                        </div>
+                    </div>
+                    <!-- single -->
+                    <div class="single-caption">
+                        <div class="caption-icon">
+                            <span class="flaticon-like"></span>
+                        </div>
+                        <div class="caption">
+                            <p>Quick & Easy Loan</p>
+                            <p>Approvals</p>
+                        </div>
+                    </div>
+                    <!-- single -->
+                    <div class="single-caption">
+                        <div class="caption-icon">
+                            <span class="flaticon-money"></span>
+                        </div>
+                        <div class="caption">
+                            <p>Quick & Easy Loan</p>
+                            <p>Approvals</p>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+            <!-- slider-footer End -->
+
+        </div>
+        <!-- slider Area End-->
+        <!-- About Law Start-->
+        <div class="about-low-area section-padding2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="about-caption mb-50">
+                            <!-- Section Tittle -->
+                            <div class="section-tittle mb-35">
+                                <span>About Our Company</span>
+                                <h2>Building a Brighter financial Future & Good Support.</h2>
+                            </div>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, oeiusmod tempor incididunt ut labore et dolore magna aliqua. Ut eniminixm, quis nostrud exercitation ullamco laboris nisi ut aliquip exeaoauat. Duis aute irure dolor in reprehe.</p>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, oeiusmod tempor incididunt ut labore et dolore magna aliq.</p>
+                            <a href="/client/apply" class="btn">Apply for Loan</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <!-- about-img -->
+                        <div class="about-img ">
+                            <div class="about-font-img d-none d-lg-block">
+                                <img src="/assets/img/gallery/about2.png" alt="">
+                            </div>
+                            <div class="about-back-img ">
+                                <img src="/assets/img/gallery/about1.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About Law End-->
+        <!-- Services Area Start -->
+        <div class="services-area pt-150 pb-150" data-background="/assets/img/gallery/section_bg02.jpg">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-10">
+                        <!-- Section Tittle -->
+                        <div class="section-tittle text-center mb-80">
+                            <span>Services that we are providing</span>
+                            <h2>High Performance Services For All Industries.</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="single-cat text-center mb-50">
+                            <div class="cat-icon">
+                                <span class="flaticon-work"></span>
+                            </div>
+                            <div class="cat-cap">
+                                <h5><a href="services">Business Loan</a></h5>
+                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="single-cat text-center mb-50">
+                            <div class="cat-icon">
+                                <span class="flaticon-loan"></span>
+                            </div>
+                            <div class="cat-cap">
+                                <h5><a href="services">Commercial Loans</a></h5>
+                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="single-cat text-center mb-50">
+                            <div class="cat-icon">
+                                <span class="flaticon-loan-1"></span>
+                            </div>
+                            <div class="cat-cap">
+                                <h5><a href="services">Construction Loans</a></h5>
+                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="single-cat text-center mb-50">
+                            <div class="cat-icon">
+                                <span class="flaticon-like"></span>
+                            </div>
+                            <div class="cat-cap">
+                                <h5><a href="services">Business Loan</a></h5>
+                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
+                            </div>
+                        </div>
+                    </div>
+
+                 </div>
+            </div>
+        </div>
+        <!-- Services Area End -->
+        <!-- Support Company Start-->
+        <div class="support-company-area section-padding3 fix">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="support-location-img mb-50">
+                            <img src="/assets/img/gallery/single2.jpg" alt="">
+                            <div class="support-img-cap">
+                                <span>Since 1992</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="right-caption">
+                            <!-- Section Tittle -->
+                            <div class="section-tittle">
+                                <span>Why Choose Our Company</span>
+                                <h2>We Promise Sustainable  Future For You.</h2>
+                            </div>
+                            <div class="support-caption">
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                                <div class="select-suport-items">
+                                    <label class="single-items">Aorem ipsum dgolor sitnfd amet dfgbn fbsdg
+                                        <input type="checkbox" checked="checked active">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <label class="single-items">Consectetur adipisicing bfnelit, sedb dvbnfo
+                                        <input type="checkbox" checked="checked active">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <label class="single-items">Eiusmod tempor incididunt vmgldupout labore
+                                        <input type="checkbox" checked="checked active">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <label class="single-items">Admkde mibvnim veniam, quivds cnostrud.
+                                        <input type="checkbox" checked="checked active">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Support Company End-->
+        <!-- Application Area Start -->
+        <div class="application-area pt-150 pb-140" data-background="/assets/img/gallery/section_bg03.jpg">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-10">
+                        <!-- Section Tittle -->
+                        <div class="section-tittle section-tittle2 text-center mb-45">
+                            <span>Apply in Three Easy Steps</span>
+                            <h2>Easy Application Process For Any Types of Loan</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-9 col-xl-8">
+                        <!--Hero form -->
+                        <form action="#" class="search-box">
+                            <div class="select-form">
+                                <div class="select-itms">
+                                    <select name="select" id="select1">
+                                        <option value="">Select Amount</option>
+                                        <option value="">$120</option>
+                                        <option value="">$700</option>
+                                        <option value="">$750</option>
+                                        <option value="">$250</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="select-form">
+                                <div class="select-itms">
+                                    <select name="select" id="select1">
+                                        <option value="">Duration Month</option>
+                                        <option value="">7 Days</option>
+                                        <option value="">10 Days</option>
+                                        <option value="">14 Days Days</option>
+                                        <option value="">20 Days</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-form">
+                                <input type="text" placeholder="Return Amount">
+                            </div>
+                            <div class="search-form">
+                                <a href="/client/apply">Apply for Loan</a>
+                            </div>	
+                        </form>	
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Application Area End -->
+        <!--Team Ara Start -->
+        <div class="team-area section-padding30">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="cl-xl-7 col-lg-8 col-md-10">
+                        <!-- Section Tittle -->
+                        <div class="section-tittle text-center mb-70">
+                            <span>Our Loan Section Team Mambers</span>
+                            <h2>Take a look to our professional team members.</h2>
+                        </div> 
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="single-team mb-30">
+                            <div class="team-img">
+                                <img src="/assets/img/gallery/home_blog1.png" alt="">
+                                <!-- Blog Social -->
+                                <div class="team-social">
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fas fa-globe"></i></a></li>
+                                </div>
+                            </div>
+                            <div class="team-caption">
+                                <h3><a href="#">Bruce Roberts</a></h3>
+                                <p>Volunteer leader</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="single-team mb-30">
+                            <div class="team-img">
+                                <img src="/assets/img/gallery/home_blog2.png" alt="">
+                                <!-- Blog Social -->
+                                <div class="team-social">
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fas fa-globe"></i></a></li>
+                                </div>
+                            </div>
+                            <div class="team-caption">
+                                <h3><a href="#">Bruce Roberts</a></h3>
+                                <p>Volunteer leader</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="single-team mb-30">
+                            <div class="team-img">
+                                <img src="/assets/img/gallery/home_blog3.png" alt="">
+                                <!-- Blog Social -->
+                                <div class="team-social">
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fas fa-globe"></i></a></li>
+                                </div>
+                            </div>
+                            <div class="team-caption">
+                                <h3><a href="#">Bruce Roberts</a></h3>
+                                <p>Volunteer leader</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="single-team mb-30">
+                            <div class="team-img">
+                                <img src="/assets/img/gallery/home_blog4.png" alt="">
+                                <!-- Blog Social -->
+                                <div class="team-social">
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fas fa-globe"></i></a></li>
+                                </div>
+                            </div>
+                            <div class="team-caption">
+                                <h3><a href="#">Bruce Roberts</a></h3>
+                                <p>Volunteer leader</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Team Ara End -->
+        <!-- Testimonial Start -->
+        <div class="testimonial-area t-bg testimonial-padding">
+            <div class="container ">
+               <div class="row d-flex justify-content-center">
+                    <div class="col-xl-11 col-lg-11 col-md-9">
+                        <div class="h1-testimonial-active">
+                            <!-- Single Testimonial -->
+                            <div class="single-testimonial text-center">
+                                 <!-- Testimonial Content -->
+                                <div class="testimonial-caption ">
+                                    <div class="testimonial-top-cap">
+                                        <img src="/assets/img/gallery/testimonial.png" alt="">
+                                        <p>Logisti Group is a representative logistics operator providing full range of ser
+                                            of customs clearance and transportation worl.</p>
+                                    </div>
+                                    <!-- founder -->
+                                    <div class="testimonial-founder d-flex align-items-center justify-content-center">
+                                        <div class="founder-img">
+                                            <img src="/assets/img/testmonial/Homepage_testi.png" alt="">
+                                        </div>
+                                       <div class="founder-text">
+                                            <span>Jessya Inn</span>
+                                            <p>Co Founder</p>
+                                       </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Single Testimonial -->
+                            <div class="single-testimonial text-center">
+                                 <!-- Testimonial Content -->
+                                <div class="testimonial-caption ">
+                                    <div class="testimonial-top-cap">
+                                        <img src="/assets/img/gallery/testimonial.png" alt="">
+                                        <p>Logisti Group is a representative logistics operator providing full range of ser
+                                            of customs clearance and transportation worl.</p>
+                                    </div>
+                                    <!-- founder -->
+                                    <div class="testimonial-founder d-flex align-items-center justify-content-center">
+                                        <div class="founder-img">
+                                            <img src="/assets/img/testmonial/Homepage_testi.png" alt="">
+                                        </div>
+                                       <div class="founder-text">
+                                            <span>Jessya Inn</span>
+                                            <p>Co Founder</p>
+                                       </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               </div>
+            </div>
+        </div>
+        <!-- Testimonial End -->
+        <!-- Blog Ara Start -->
+        <div class="home-blog-area section-padding30">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-7 col-md-10">
+                        <!-- Section Tittle -->
+                        <div class="section-tittle text-center mb-70">
+                            <span>News form our latest blog</span>
+                            <h2>News from around the world selected by us.</h2>
+                        </div> 
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-6">
+                        <!-- single-david -->
+                        <div class="single-blogs mb-30">
+                            <div class="blog-images">
+                                <img src="/assets/img/gallery/blog1.png" alt="">
+                            </div>
+                            <div class="blog-captions">
+                                <span>January 28, 2020</span>
+                                <h2><a href="blog_details">The advent of pesticides brought 
+                                    in its benefits and pitfalls.</a></h2>
+                                <p>October 6, a2020by Steve</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6">
+                        <!-- single-david -->
+                        <div class="single-blogs mb-30">
+                            <div class="blog-images">
+                                <img src="/assets/img/gallery/blog2.png" alt="">
+                            </div>
+                            <div class="blog-captions">
+                                <span>January 28, 2020</span>
+                                <h2><a href="blog_details">The advent of pesticides brought 
+                                    in its benefits and pitfalls.</a></h2>
+                                <p>October 6, a2020by Steve</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Blog Ara End -->
+   <th:block th:fragment="footer">
+    </main>
+    <footer>
+        <!-- Footer Start-->
+        <div class="footer-area">
+            <div class="container">
+               <div class="footer-top footer-padding">
+                    <div class="row justify-content-between">
+                        <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6">
+                            <div class="single-footer-caption mb-50">
+                                <div class="single-footer-caption mb-30">
+                                    <!-- logo -->
+                                    <div class="footer-logo">
+                                        <a href="/"><img src="/assets/img/logo/logo2_footer.png" alt=""></a>
+                                    </div>
+                                    <div class="footer-pera">
+                                        <p>Heaven fruitful doesn't over lesser days appear creeping seasons so behold bearing</p>
+                                   </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-md-4 col-sm-6">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Quick Link</h4>
+                                    <ul>
+                                        <li><a href="#">About</a></li>
+                                        <li><a href="#">Offers & Discounts</a></li>
+                                        <li><a href="#">Get Coupon</a></li>
+                                        <li><a href="#"> Contact Us</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
+                            <div class="single-footer-caption mb-50">
+                                <div class="footer-tittle">
+                                    <h4>Support</h4>
+                                    <ul>
+                                        <li><a href="#">Frequently Asked Questions</a></li>
+                                        <li><a href="#">Terms & Conditions</a></li>
+                                        <li><a href="#"> Privacy Policy</a></li>
+                                        <li><a href="#">Report a Payment Issue</a></li>     
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               </div>
+                <div class="footer-bottom">
+                    <div class="row d-flex justify-content-between align-items-center">
+                        <div class="col-xl-9 col-lg-8">
+                            <div class="footer-copy-right">
+                                <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved
+  <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-4">
+                            <!-- Footer Social -->
+                            <div class="footer-social f-right">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fas fa-globe"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+               </div>
+            </div>
+        </div>
+        <!-- Footer End-->
+    </footer>
+    <!-- Scroll Up -->
+    <div id="back-top" >
+        <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
+    </div>
+
+
+    <!-- JS here -->
+		<!-- All JS Custom Plugins Link Here here -->
+        <script src="/assets/js/vendor/modernizr-3.5.0.min.js"></script>
+		<!-- Jquery, Popper, Bootstrap -->
+		<script src="/assets/js/vendor/jquery-1.12.4.min.js"></script> 
+        <script src="/assets/js/bootstrap.min.js"></script>
+	    <!-- Jquery Mobile Menu -->
+        <script src="/assets/js/jquery.slicknav.min.js"></script>
+
+		<!-- Jquery Slick , Owl-Carousel Plugins -->
+        <script src="/assets/js/owl.carousel.min.js"></script>
+        <script src="/assets/js/slick.min.js"></script>
+		<!-- One Page, Animated-HeadLin -->
+        <script src="/assets/js/wow.min.js"></script>
+		<script src="/assets/js/animated.headline.js"></script>
+        <script src="/assets/js/jquery.magnific-popup.js"></script>
+
+		<!-- Nice-select, sticky -->
+        <script src="/assets/js/jquery.nice-select.min.js"></script>
+		<script src="/assets/js/jquery.sticky.js"></script>
+        
+        <!-- contact js --> 
+        <script src="/assets/js/jquery.dataTables.min.js"></script>
+        
+		<!-- Jquery Plugins, main Jquery -->	
+        <script src="/assets/js/plugins.js"></script>
+        <script src="/assets/js/main.js"></script>
+        
+          <script>
+        $( function() {
+        	  $("#frmcr").off( "submit");
+        	   $("#frmcr").submit(function(e) {
+
+        	      e.preventDefault(); // avoid to execute the actual submit of the form.
+
+        	      var form = $(this);
+        	      var url = form.attr('action');
+        	      
+        	      $("#frmcr .alert").hide();
+        	      var data=form.serialize(); 
+        	      $.ajax({
+        	             type: "POST",
+        	             url: $(this).attr("action"),  
+        	             data:data , // serializes the form's elements.
+        	   		    dataType: "json",
+        	             success: function(data)
+        	             {
+        	   		      if(data.success)
+        	                  { $("#frmcr .alert.alert-success").html(data.message).show();  $("#frmcr")[0].reset();  } // show response from the php script.
+        	   			  else
+        	   				  {
+        	   			     $("#contactForm .alert.alert-danger").html(data.message).show(); // show response from the php script.  
+        	   				  }
+        	   		  
+        	   		      }
+        	           });
+        	   		     }); 
+        }); 
+        </script>
+        <!-- Modal -->
+	<div class="mp_model mp_model_two">
+		<div class="modal right fade" id="myModal" role="dialog">
+			<div class="modal-dialog">
+				<div class="modal-content">
+				<form   action="/home/savecallrequest" id="frmcr" method="post">
+								
+					<div class="modal-header">
+						<h4 class="modal-title"><i class="fa fa-phone" aria-hidden="true"></i>Request A Call Back</h4>
+						
+						<button type="button" class="close" data-dismiss="modal">&times;</button>
+					</div>
+					<div class="w-100 p-3">
+						<div class="form-group">
+							<label><svg width="18px" height="18px" x="0" y="0" viewBox="0 0 512 512.001" style="enable-background:new 0 0 512 512"><g><path d="M210.352 246.633c33.882 0 63.218-12.153 87.195-36.13 23.969-23.972 36.125-53.304 36.125-87.19 0-33.876-12.152-63.211-36.129-87.192C273.566 12.152 244.23 0 210.352 0c-33.887 0-63.22 12.152-87.192 36.125s-36.129 53.309-36.129 87.188c0 33.886 12.156 63.222 36.13 87.195 23.98 23.969 53.316 36.125 87.19 36.125zM144.379 57.34c18.394-18.395 39.973-27.336 65.973-27.336 25.996 0 47.578 8.941 65.976 27.336 18.395 18.398 27.34 39.98 27.34 65.972 0 26-8.945 47.579-27.34 65.977-18.398 18.399-39.98 27.34-65.976 27.34-25.993 0-47.57-8.945-65.973-27.34-18.399-18.394-27.344-39.976-27.344-65.976 0-25.993 8.945-47.575 27.344-65.973zM426.129 393.703c-.692-9.976-2.09-20.86-4.149-32.351-2.078-11.579-4.753-22.524-7.957-32.528-3.312-10.34-7.808-20.55-13.375-30.336-5.77-10.156-12.55-19-20.16-26.277-7.957-7.613-17.699-13.734-28.965-18.2-11.226-4.44-23.668-6.69-36.976-6.69-5.227 0-10.281 2.144-20.043 8.5a2711.03 2711.03 0 0 1-20.879 13.46c-6.707 4.274-15.793 8.278-27.016 11.903-10.949 3.543-22.066 5.34-33.043 5.34-10.968 0-22.086-1.797-33.043-5.34-11.21-3.622-20.3-7.625-26.996-11.899-7.77-4.965-14.8-9.496-20.898-13.469-9.754-6.355-14.809-8.5-20.035-8.5-13.313 0-25.75 2.254-36.973 6.7-11.258 4.457-21.004 10.578-28.969 18.199-7.609 7.281-14.39 16.12-20.156 26.273-5.558 9.785-10.058 19.992-13.371 30.34-3.2 10.004-5.875 20.945-7.953 32.524-2.063 11.476-3.457 22.363-4.149 32.363C.343 403.492 0 413.668 0 423.949c0 26.727 8.496 48.363 25.25 64.32C41.797 504.017 63.688 512 90.316 512h246.532c26.62 0 48.511-7.984 65.062-23.73 16.758-15.946 25.254-37.59 25.254-64.325-.004-10.316-.351-20.492-1.035-30.242zm-44.906 72.828c-10.934 10.406-25.45 15.465-44.38 15.465H90.317c-18.933 0-33.449-5.059-44.379-15.46-10.722-10.208-15.933-24.141-15.933-42.587 0-9.594.316-19.066.95-28.16.616-8.922 1.878-18.723 3.75-29.137 1.847-10.285 4.198-19.937 6.995-28.675 2.684-8.38 6.344-16.676 10.883-24.668 4.332-7.618 9.316-14.153 14.816-19.418 5.145-4.926 11.63-8.957 19.27-11.98 7.066-2.798 15.008-4.329 23.629-4.56 1.05.56 2.922 1.626 5.953 3.602 6.168 4.02 13.277 8.606 21.137 13.625 8.86 5.649 20.273 10.75 33.91 15.152 13.941 4.508 28.16 6.797 42.273 6.797 14.114 0 28.336-2.289 42.27-6.793 13.648-4.41 25.058-9.507 33.93-15.164 8.043-5.14 14.953-9.593 21.12-13.617 3.032-1.973 4.903-3.043 5.954-3.601 8.625.23 16.566 1.761 23.636 4.558 7.637 3.024 14.122 7.059 19.266 11.98 5.5 5.262 10.484 11.798 14.816 19.423 4.543 7.988 8.208 16.289 10.887 24.66 2.801 8.75 5.156 18.398 7 28.675 1.867 10.434 3.133 20.239 3.75 29.145v.008c.637 9.058.957 18.527.961 28.148-.004 18.45-5.215 32.38-15.937 42.582zm0 0"/></g></svg> Name</label>
+							<input type="text" class="form-control" name="name" placeholder="Enter Your Name">
+						</div>
+						<div class="form-group">
+							<label><svg width="18px" height="18px" x="0" y="0" viewBox="0 0 60 60" style="enable-background:new 0 0 512 512"><g><path d="M42.595 0h-25.19A4.411 4.411 0 0 0 13 4.405v51.189A4.411 4.411 0 0 0 17.405 60h25.189A4.411 4.411 0 0 0 47 55.595V4.405A4.411 4.411 0 0 0 42.595 0zM15 8h30v38H15V8zm2.405-6h25.189A2.408 2.408 0 0 1 45 4.405V6H15V4.405A2.408 2.408 0 0 1 17.405 2zm25.19 56h-25.19A2.408 2.408 0 0 1 15 55.595V48h30v7.595A2.408 2.408 0 0 1 42.595 58z"/><path d="M30 49c-2.206 0-4 1.794-4 4s1.794 4 4 4 4-1.794 4-4-1.794-4-4-4zm0 6c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2zM26 5h4a1 1 0 1 0 0-2h-4a1 1 0 1 0 0 2zM33 5h1a1 1 0 1 0 0-2h-1a1 1 0 1 0 0 2zM56.612 4.569a.999.999 0 1 0-1.414 1.414c3.736 3.736 3.736 9.815 0 13.552a.999.999 0 1 0 1.414 1.414c4.516-4.515 4.516-11.864 0-16.38z"/><path d="M52.401 6.845a.999.999 0 1 0-1.414 1.414c1.237 1.237 1.918 2.885 1.918 4.639s-.681 3.401-1.918 4.638a.999.999 0 1 0 1.414 1.414c1.615-1.614 2.504-3.764 2.504-6.052s-.888-4.439-2.504-6.053zM4.802 5.983a.999.999 0 1 0-1.414-1.414c-4.516 4.516-4.516 11.864 0 16.38a.997.997 0 0 0 1.414 0 .999.999 0 0 0 0-1.414c-3.737-3.736-3.737-9.815 0-13.552z"/><path d="M9.013 6.569a.999.999 0 0 0-1.414 0c-1.615 1.614-2.504 3.764-2.504 6.052s.889 4.438 2.504 6.053a.997.997 0 0 0 1.414 0 .999.999 0 0 0 0-1.414c-1.237-1.237-1.918-2.885-1.918-4.639s.68-3.401 1.918-4.638a1 1 0 0 0 0-1.414z"/></g></svg> Mobile</label>
+							<input type="text" class="form-control" name="mobile"  placeholder="Enter Your Number">
+						</div>
+						<div class="form-group">
+							<label><svg width="18px" height="18px" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512"><g><path d="M336.42 119.686a19.962 19.962 0 0 0-11.682-15.204 19.965 19.965 0 0 0-19.11 1.572 9.654 9.654 0 0 0-.487.341l-67.125 50.003-70.288 11.078c-8.621 1.359-15.078 8.064-16.572 16.198l-20.928 3.298a19.908 19.908 0 0 0-13.083 8.004 19.905 19.905 0 0 0-3.591 14.91l3.12 19.796c1.554 9.863 10.097 16.92 19.783 16.92 1.033 0 24.051-3.543 24.051-3.543 3.923 7.66 13.591 12.193 22.484 10.042l3.981 25.258c1.25 7.931 5.514 14.9 12.005 19.624 5.195 3.781 11.319 5.761 17.622 5.761 1.574 0 3.159-.123 4.744-.373 7.931-1.25 14.901-5.514 19.625-12.005 4.724-6.492 6.637-14.435 5.387-22.366l-3.981-25.258 9.337-1.472s79.115 24.245 79.209 24.271a19.96 19.96 0 0 0 18.667-4.382 19.96 19.96 0 0 0 6.439-18.06zM224.766 279.575a9.956 9.956 0 0 1-6.542 4.002 9.96 9.96 0 0 1-7.455-1.796 9.956 9.956 0 0 1-4.002-6.541l-3.98-25.258 19.795-3.12 3.981 25.258a9.96 9.96 0 0 1-1.797 7.455zm-88.298-53.012-3.12-19.796 19.795-3.12 3.12 19.795zm41.679 7.016-7.299-46.308 62.834-9.903 7.298 46.308zm83.213-9.311-8.501-53.938 63.77-47.505 19.605 124.389zM379.562 184.577l9.908-2.024c5.422-1.108 8.919-6.401 7.812-11.822-1.108-5.421-6.397-8.916-11.822-7.812l-9.908 2.024c-5.422 1.108-8.919 6.401-7.812 11.822.97 4.745 5.145 8.016 9.807 8.016.663.001 1.338-.066 2.015-.204zM376.234 148.127l7.568-6.707c4.141-3.67 4.523-10.002.853-14.144-3.67-4.141-10.002-4.524-14.144-.853l-7.569 6.707c-4.141 3.67-4.523 10.002-.853 14.144a9.994 9.994 0 0 0 7.502 3.374 9.983 9.983 0 0 0 6.643-2.521zM393.774 207.081l-9.593-3.201c-5.249-1.751-10.924 1.083-12.676 6.333-1.751 5.25 1.084 10.925 6.333 12.676l9.593 3.201c1.053.351 2.121.518 3.173.518 4.193 0 8.103-2.654 9.503-6.851 1.751-5.249-1.084-10.924-6.333-12.676z"/><circle cx="256" cy="498.708" r="10"/><path d="M511.865 224.277c.524-3.304-.607-6.795-3.321-9.148l-68.983-59.812V79.383c0-11.049-8.99-20.039-20.039-20.039h-90.671c-.08-.074-.151-.153-.234-.225L269.128 7.535c-7.484-6.49-18.772-6.49-26.256 0l-59.748 51.809H92.478c-11.049 0-20.039 8.99-20.039 20.039v75.934L3.456 215.129c-2.714 2.353-3.845 5.844-3.321 9.148C.054 224.79 0 489.294 0 489.294c0 11.049 8.99 20.039 20.039 20.039h191.047c5.534 0 10.02-4.486 10.02-10.02s-4.486-10.02-10.02-10.02H38.976l158.548-136.289 47.685 30.471A20.027 20.027 0 0 0 256 386.617c3.756 0 7.513-1.047 10.791-3.141l49.859-31.86 160.328 137.678H300.913c-5.534 0-10.02 4.486-10.02 10.02s4.486 10.02 10.02 10.02H491.96c11.049 0 20.039-8.99 20.039-20.039.001-.001-.053-264.505-.134-265.018zm-27.515-3.603-44.789 28.62V181.84zM256 22.675l42.288 36.669h-84.577zM72.439 181.84v67.454l-44.789-28.62zm-52.4 297.307V239.592l159.852 102.145zM256 366.59l-53.555-34.222a10.247 10.247 0 0 0-.817-.522l-109.15-69.747V79.383h327.044v182.716zm235.961 109.157L334.285 340.346 491.96 239.591v236.156z"/></g></svg>Email</label>
+							<input type="text" class="form-control" name="email"  placeholder="Enter Your Email">
+						</div>
+						 <div class="alert alert-danger" style="display:none"></div>
+        <div class="alert alert-success"  style="display:none"></div>
+						<div class="form-group">
+							<label></label>
+							<button type="submit" class="btn btn-primary">Submit</button>
+						</div>
+					</div>
+					 
+                            </form>
+				</div>
+			</div>
+		</div>
+	</div>
+	</th:block>
+    </body>
+</html>

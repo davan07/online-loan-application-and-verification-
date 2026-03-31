@@ -1,0 +1,109 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head th:replace="index :: head">
+      
+   </head>
+
+   <body>
+    
+    <th:block th:replace="index :: header">
+</th:block>
+  <!-- Hero Start-->
+        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Contact Us Submissions</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Hero End -->
+<!-- ================ contact section start ================= -->
+        <section class="contact-section">
+         
+    <div class="row">
+     
+       <th:block th:replace="index :: customermenu">
+</th:block>
+       <div class="col-md-9"> 
+<table id="example" class="table table-striped table-bordered table-hover table-sm" cellspacing="0" width="100%" style="background: white;padding: 0 5px;">
+
+    <thead>
+        <tr>
+            <th>Name</th> 
+            <th>Email</th> 
+            <th>Contact</th> 
+            <th>Subject</th>  
+            <th>Message</th> 
+            <th>Datetime</th> 
+        </tr>
+    </thead>
+     
+    <tbody> 
+        <tr th:each="c:${contactus}">
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.mobile}"></td>
+            <td th:text="${c.subject}"></td>
+            <td class="add-read-more show-less-content" th:text="${c.message}"></td> 
+            <td th:text="${c.creationtime}"></td>
+             
+            
+        </tr>
+ 
+</tbody>
+</table>
+
+</div>
+</div>
+</section>
+
+<th:block  th:replace="index :: footer">
+</th:block>
+   <script>
+  
+    $(document).ready(function() {
+        $('#example').DataTable(); 
+    });
+
+    $(document).ready(function(){
+        function AddReadMore() {
+         //This limit you can set after how much characters you want to show Read More.
+         var carLmt = 50;
+         // Text to show when text is collapsed
+         var readMoreTxt = " ...read more";
+         // Text to show when text is expanded
+         var readLessTxt = " read less";
+
+
+         //Traverse all selectors with this class and manupulate HTML part to show Read More
+         $(".add-read-more").each(function () {
+            if ($(this).find(".first-section").length)
+               return;
+
+            var allstr = $(this).text();
+            if (allstr.length > carLmt) {
+               var firstSet = allstr.substring(0, carLmt);
+               var secdHalf = allstr.substring(carLmt, allstr.length);
+               var strtoadd = firstSet + "<span class='second-section'>" + secdHalf + "</span><span class='read-more'  title='Click to Show More'>" + readMoreTxt + "</span><span class='read-less' title='Click to Show Less'>" + readLessTxt + "</span>";
+               $(this).html(strtoadd);
+            }
+         });
+
+         //Read More and Read Less Click Event binding
+         $(document).on("click", ".read-more,.read-less", function () {
+            $(this).closest(".add-read-more").toggleClass("show-less-content show-more-content");
+         });
+      }
+
+      AddReadMore();
+   });
+
+    
+</script>
+ 
+</body>
+</html>
