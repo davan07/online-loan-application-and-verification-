@@ -30,9 +30,9 @@
        <th:block th:replace="index :: customermenu">
 </th:block>
        <div class="col-md-9">  
-<div class="float-left w-100">
-   <a class="btn btn-md btn-success mr-2 float-right"  onclick="addpopup()"><i class="mdi mdi-buffer mr-2"></i> Add New Document</a>
-     </div>  
+<div class="d-flex justify-content-end w-100 mb-3">
+   <a class="btn btn-md btn-success mr-2" href="#" data-toggle="modal" data-target="#addpopupModal" onclick="$('#frmadd .alert').hide();"><i class="mdi mdi-buffer mr-2"></i> Add New Document</a>
+</div>  
         <div class="col-md-12">
             <table id="listtab" class="table table-striped table-hover table-bordered table-sm" cellspacing="0" width="100%" style="background: white;padding: 5px">
 
@@ -61,7 +61,7 @@
     <div class="modal-content">
       <div class="modal-header bg-info">
         <h5 class="modal-title">Add Document</h5>
-        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"> </button>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:white">&times;</span></button>
       </div>
        <form action="/admin/document" method="post" id="frmadd">
        <input type="hidden" name="action"  value="add">
@@ -95,7 +95,7 @@
     <div class="modal-content">
       <div class="modal-header bg-info">
         <h5 class="modal-title">Edit Document</h5>
-        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"> </button>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:white">&times;</span></button>
       </div>
        <form action="/admin/document" method="post" id="frmedit">
        <input type="hidden" name="action"  value="edit">
@@ -131,7 +131,7 @@
     <div class="modal-content">
       <div class="modal-header bg-info">
         <h5 class="modal-title">Delete Document</h5>
-        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"> </button>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:white">&times;</span></button>
       </div>
        <form action="/admin/document" method="post" id="frmdelete">
        <input type="hidden" name="action"  value="delete">

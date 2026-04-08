@@ -1,77 +1,46 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
-    <head th:replace="index :: head">
-      
-   </head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="index :: head"></head>
+<body style="background-image: url('/assets/img/custom/auth_background.png'); background-size: cover; background-position: center; min-height: 100vh;">
+    <th:block th:replace="index :: header"></th:block>
 
-   <body>
-    
-    <th:block th:replace="index :: header">
-</th:block>
- 
-  <div class="container mt-5 ">
-				<div class="row justify-content-center">
-				
-				<div class="mt-5 mb-5  col-md-6">
-					 
-					<div class="card shadow-lg">
-						<div class="card-body p-5">
-							<h1 class="fs-4 card-title fw-bold mb-4"><span th:text="${title}"></span> Login</h1>
-							<form   action="/home/uloginauth" method="post">
-							      <input type="hidden" name="type" th:value="${type}">
-								<div class="mb-3">
-									<label class="mb-2 text-muted" for="email">Email</label>
-									<input id="username" type="email" class="form-control" name="username" value="" required autofocus>
-									 
-								</div>
+    <div class="auth-wrapper" style="padding-top: 100px;">
+        <div class="auth-card text-center">
+            <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); display: flex; align-items: center; justify-content: center; font-weight: bold; font-family: Outfit; font-size: 1.8rem; margin: 0 auto 20px;">O</div>
+            <h2 class="text-gradient mb-4"><span th:text="${title}">Admin</span> Login</h2>
+            
+            <form action="/home/uloginauth" method="post">
+                <input type="hidden" name="type" th:value="${type}">
+                
+                <div class="mod-form-group text-left">
+                    <label class="mod-form-label" for="username">Email</label>
+                    <input id="username" type="email" class="mod-form-control" name="username" required autofocus placeholder="name@example.com" style="background: rgba(0,0,0,0.5);">
+                </div>
 
-								<div class="mb-3">
-									<div class="mb-2 w-100">
-										<label class="text-muted" for="password">Password</label>
-										 
-									</div>
-									<input id="password" type="password" class="form-control" name="password" required>
-								    
-								</div>
-<div class="form-check">
-										<input type="checkbox" name="remember" id="remember" class="form-check-input">
-										<label for="remember" class="form-check-label">Remember Me</label>
-									</div>
-									<br/>
-								<div class="d-flex align-items-center">
-									
-									<button type="submit" class="btn btn-primary ms-auto">
-										Login
-									</button>
-								</div>
-							</form>
-							
-							     <div class="w-100">
-           <div th:if="${param.error}">
-                <div class="alert alert-danger">Invalid Username or Password</div>
-            </div>
-            <div th:if="${param.logout}">
-                <div class="alert alert-success">You have been logged out.</div>
-            </div> 
-            </div>
-             
-						</div>
-					
-					</div>
-				
-</div>
-</div>
-</div>
+                <div class="mod-form-group text-left">
+                    <label class="mod-form-label" for="password">Password</label>
+                    <input id="password" type="password" class="mod-form-control" name="password" required placeholder="********" style="background: rgba(0,0,0,0.5);">
+                </div>
 
-    <th:block th:replace="index :: footer">
-        </th:block>
- <style>
- body{
-   background-image:url('/assets/images/admin-login.png');
-   background-size:contain;
-   background-repeat:no-repeat;
- }
- </style>
+                <div class="d-flex align-items-center mb-4">
+                    <input type="checkbox" name="remember" id="remember" style="margin-right: 10px;">
+                    <label for="remember" class="m-0 text-muted">Remember Me</label>
+                </div>
+                
+                <div class="w-100 mb-3">
+                    <div th:if="${param.error}" class="alert alert-danger mod-alert-danger" style="display:block; padding: 10px;">
+                        Invalid Username or Password
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-success mod-alert-success" style="display:block; padding: 10px;">
+                        You have been logged out.
+                    </div> 
+                </div>
+
+                <button type="submit" class="mod-btn mod-btn-primary w-100">Login to Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <th:block th:replace="index :: footer"></th:block>
 </body>
-
 </html>

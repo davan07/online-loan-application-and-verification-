@@ -1,134 +1,89 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
-    <head th:replace="index :: head">
-      
-   </head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="index :: head"></head>
+<body>
+    <th:block th:replace="index :: header"></th:block>
 
-   <body>
-    
-    <th:block th:replace="index :: header">
-</th:block>
-        <!-- Hero Start-->
-        <div class="hero-area2  slider-height2 hero-overly2 d-flex align-items-center ">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="hero-cap text-center">
-                            <h2>Services</h2>
+    <div class="mod-hero" style="min-height: 40vh; padding-top: 120px; background: linear-gradient(135deg, var(--bg-primary), #1a1a2e);">
+        <div class="mod-container animate-slide-up text-center">
+            <h1 class="text-gradient" style="font-size: 3.5rem;">Our Services</h1>
+            <p style="font-size: 1.2rem; color: #d0d0d0;">Tailored financial solutions for every need.</p>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="mod-section">
+        <div class="mod-container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mod-card text-center h-100 floating-element" style="animation-delay: 0s;">
+                        <div style="font-size: 3.5rem; color: var(--primary-color); margin-bottom: 20px;">
+                            <i class="fas fa-briefcase"></i>
                         </div>
+                        <h3 class="mb-3">Business Loans</h3>
+                        <p class="text-muted">Scale your operations with our flexible, low-interest business financing designed for modern enterprises.</p>
+                        <a href="/login/customer" class="mod-btn mod-btn-outline mt-3">Apply</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mod-card text-center h-100 floating-element" style="animation-delay: 0.5s;">
+                        <div style="font-size: 3.5rem; color: var(--accent-color); margin-bottom: 20px;">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="mb-3">Mortgage Loans</h3>
+                        <p class="text-muted">Secure your dream home with our AI-verified mortgage approval system. Fast, reliable, and transparent.</p>
+                        <a href="/login/customer" class="mod-btn mod-btn-outline mt-3">Apply</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mod-card text-center h-100 floating-element" style="animation-delay: 1s;">
+                        <div style="font-size: 3.5rem; color: var(--success); margin-bottom: 20px;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="mb-3">Education Loans</h3>
+                        <p class="text-muted">Invest in your future. Favorable terms for students pursuing higher education globally.</p>
+                        <a href="/login/customer" class="mod-btn mod-btn-outline mt-3">Apply</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mod-card text-center h-100 floating-element" style="animation-delay: 1.5s;">
+                        <div style="font-size: 3.5rem; color: var(--warning); margin-bottom: 20px;">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="mb-3">Auto Loans</h3>
+                        <p class="text-muted">Drive your dream car today with rapid auto financing and competitive interest rates.</p>
+                        <a href="/login/customer" class="mod-btn mod-btn-outline mt-3">Apply</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mod-card text-center h-100 floating-element" style="animation-delay: 2s;">
+                        <div style="font-size: 3.5rem; color: var(--danger); margin-bottom: 20px;">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="mb-3">Medical Loans</h3>
+                        <p class="text-muted">Handle medical emergencies instantly. Funds disbursed within 24 hours.</p>
+                        <a href="/login/customer" class="mod-btn mod-btn-outline mt-3">Apply</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mod-card text-center h-100 floating-element" style="animation-delay: 2.5s;">
+                        <div style="font-size: 3.5rem; color: var(--primary-hover); margin-bottom: 20px;">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h3 class="mb-3">Personal Loans</h3>
+                        <p class="text-muted">Unsecured personal loans for your every need. Get approved instantly based on your credit score.</p>
+                        <a href="/login/customer" class="mod-btn mod-btn-outline mt-3">Apply</a>
                     </div>
                 </div>
             </div>
         </div>
-        <!--Hero End -->
-        <!-- Services Area Start -->
-        <div class="services-area section-padding30">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-6 col-md-10">
-                        <!-- Section Tittle -->
-                        <div class="section-tittle text-center mb-80">
-                            <span>Services that we are providing</span>
-                            <h2>High Performance Services For All Industries.</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-work"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Business Loan</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-loan"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Commercial Loans</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-loan-1"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Construction Loans</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-like"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Business Loan</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-work"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Business Loan</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-like"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Business Loan</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-loan"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Commercial Loans</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6">
-                        <div class="single-cat single-cat2 text-center mb-50">
-                            <div class="cat-icon">
-                                <span class="flaticon-loan-1"></span>
-                            </div>
-                            <div class="cat-cap">
-                                <h5><a href="services.html">Construction Loans</a></h5>
-                                <p>Consectetur adipisicing elit, sed doeiusmod tempor incididunt ut labore et dolore</p>
-                            </div>
-                        </div>
-                    </div>
-                 </div>
-            </div>
-        </div>
-        <!-- Services Area End -->
+    </section>
 
-   
-    <th:block th:replace="index :: footer">
-        </th:block>
-    </body>
+    <th:block th:replace="index :: footer"></th:block>
+</body>
 </html>

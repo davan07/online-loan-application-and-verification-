@@ -67,15 +67,17 @@
                     
                     <label for="">Gender:</label>
                     <select name="gender" class="form-control " required>
-							    <option    th:value="M" th:text="Male"  th:selected="${user.gender=='M'}">Male</option>
-							    <option    th:value="F" th:text="Female"  th:selected="${user.gender=='F'}">Female</option>
+                                <option value="" disabled th:selected="${user.gender == null}">Select Gender</option>
+							    <option th:value="M" th:selected="${user.gender=='M'}">Male</option>
+							    <option th:value="F" th:selected="${user.gender=='F'}">Female</option>
 					 </select>
                    </div>
                     <div class="form-group col-md-6"> 
                     
                     <label for="">Marital status:</label>
                     <select name="maritalstatus" class="form-control " required>
-							    <option  th:each="c:${maritalstatuses}" th:value="${c}" th:text="${c}"  onchange="loadcities" th:selected="${user.maritalstatus==c.toString()}"></option>
+                                <option value="" disabled th:selected="${user.maritalstatus == null}">Select Marital Status</option>
+							    <option th:each="c:${maritalstatuses}" th:value="${c}" th:text="${c}" th:selected="${user.maritalstatus==c.toString()}"></option>
 					 </select>
                    </div>
                    </div>
@@ -103,7 +105,8 @@
                     
                     <label for="">City:</label>
                     <select name="city" class="form-control " required>
-							    <option  th:each="c:${@userService.getCities()}" th:value="${c.id}" th:text="${c.name}"  onchange="loadcities" th:selected="${user.city==c.id}"></option>
+                                <option value="" disabled th:selected="${user.city == null or user.city == 0}">Select City</option>
+							    <option th:each="c:${@userService.getCities()}" th:value="${c.id}" th:text="${c.name}" th:selected="${user.city==c.id}"></option>
 					 </select>
                   
                        <label for="">Pincode:</label>

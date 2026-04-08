@@ -92,7 +92,7 @@ public class AccountController {
 	 
 	 
 	  @PostMapping("/home/uloginauth")
-	   public String uloginauth(HttpServletRequest request)
+	   public String uloginauth(HttpServletRequest request, HttpServletResponse response)
 	   {
 		   	 String userName=request.getParameter("username");
 	    	 String password=request.getParameter("password"); 
@@ -107,8 +107,10 @@ public class AccountController {
 				  	  	 	
 	              Authentication auth = new UsernamePasswordAuthenticationToken (userDetails.getEmail (),userDetails.getPassword (),userService.getAuthorities(userDetails.getType()));
 	               
-	              SecurityContextHolder.getContext().setAuthentication(auth);
-	              request.getSession().setAttribute("SPRING_SECURITY_CONTEXT", SecurityContextHolder.getContext());
+	              SecurityContext currentContext = SecurityContextHolder.getContext();
+			      currentContext.setAuthentication(auth);
+			      securityContextRepository.saveContext(currentContext, request, response);
+			      request.getSession().setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, currentContext);
 	              return "redirect:/"+type.toLowerCase()+"/dashboard"; 
 	         }
 	         else

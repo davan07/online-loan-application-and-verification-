@@ -77,9 +77,29 @@ public class CustomerController {
 	 
 	 @GetMapping("/customer/dashboard")
 	    public String dashboard(HttpServletRequest request,Model m){       
-		    
+	    	Customer me = members.findByMobile(SecurityContextHolder.getContext().getAuthentication().getName());
+	    	m.addAttribute("user", me);
+	    	
+	    	long totalApps = 0;
+	    	long approvedLoans = 0;
+	    	double totalAmount = 0.0;
+	    	
+	    	if(me != null) {
+	    		for(Loanapplication app : applications.findByCustomer(me.getId())) {
+	    			totalApps++;
+	    			totalAmount += app.getLoanamount();
+	    			if(app.getStatus() == Loanstatus.Approved.acode()) {
+	    				approvedLoans++;
+	    			}
+	    		}
+	    	}
+	    	
+	    	m.addAttribute("totalApps", totalApps);
+	    	m.addAttribute("approvedLoans", approvedLoans);
+	    	m.addAttribute("totalAmount", String.format("%.2f", totalAmount));
+            
 	        return "customer/dashboard";
-	    }  
+	    }
 	 
 	 @GetMapping("/customer/loanapplications")
 	    public String loanapplications(HttpServletRequest request,Model m){       
@@ -214,6 +234,18 @@ public class CustomerController {
 	    	model.addAttribute("maritalstatuses", Maritalstatus.values());
 	    	return "customer/myprofile";
 	    } 
+	    @GetMapping("/debug123")
+	    public String debug123(Model model) {
+	    	Customer user = new Customer();
+			user.setFirstname("John");
+			user.setLastname("Doe");
+			user.setGender("M");
+			user.setMaritalstatus("Single");
+			user.setCity(1);
+	    	model.addAttribute("user",user );   
+	    	model.addAttribute("maritalstatuses", Maritalstatus.values());
+	    	return "customer/myprofile";
+	    }
 	    
 	    @PostMapping("/customer/updateprofile") 
 		   public String updateprofile( HttpServletRequest request,Model model) throws  Exception   {

@@ -1,0 +1,7 @@
+﻿Field	Type	Null	Key	Default	Extra
+id	int(11)	NO	PRI	NULL	auto_increment
+name	varchar(100)	NO		NULL	
+description	text	NO		NULL	
+interestrate	float	NO		NULL	
+loanlimitonincome	float	NO		NULL	
+status	int(11)	NO		NULL	

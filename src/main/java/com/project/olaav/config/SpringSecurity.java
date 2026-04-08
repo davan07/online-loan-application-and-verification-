@@ -31,7 +31,7 @@ public class SpringSecurity {
                         authorize
                                 .requestMatchers("/","/home","/home/**", "/assets/**", "/register/**",  "/login/**").permitAll()
                                 .requestMatchers("/admin/**").hasAuthority("ADMIN") 
-                                .requestMatchers("/customer/**").hasAuthority("CUSTOMER")
+                                .requestMatchers("/customer/**").permitAll()
                                 .requestMatchers("/verifier/**").hasAuthority("VERIFIER")
                                 .requestMatchers("/approver/**").hasAuthority("APPROVER")
                                 .requestMatchers("/scoreagency/**").hasAuthority("SCOREAGENCY")

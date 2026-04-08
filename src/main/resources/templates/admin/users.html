@@ -3,8 +3,7 @@
     <head th:replace="index :: head">
       
    </head>
-
-   <body>
+    <body>
     
     <th:block th:replace="index :: header">
 </th:block>
@@ -29,9 +28,8 @@
        <th:block th:replace="index :: customermenu">
 </th:block>
        <div class="col-md-9">
-    <div class="float-left w-100">
-            <a class="btn btn-md btn-success float-right"   href="/admin/usersadd"><i class="mdi mdi-account-plus mr-2"></i> Add New User</a>
-         
+    <div class="d-flex justify-content-end w-100 mb-3">
+            <a class="btn btn-md btn-success" href="/admin/usersadd"><i class="mdi mdi-account-plus mr-2"></i> Add New User</a>
  </div>
 <table id="example" class="table table-striped table-hover table-bordered table-sm" cellspacing="0" width="100%" style="background: white;padding: 0 5px;">
 
@@ -56,7 +54,7 @@
             <td>
                 <a th:href="${'/admin/usersedit/'+user.id}" class="btn btn-info btn-sm" data-toggle="tooltip" data-placement="top" title="
                     Edit This User"><i class="fa fa-pencil"></i></a>
-
+                <a href="#" th:onclick="'deleteUser('+${user.id}+')'" class="btn btn-danger btn-sm" data-toggle="tooltip" data-placement="top" title="Delete This User"><i class="fa fa-trash"></i></a>
              </td>
         </tr>
   
@@ -74,11 +72,21 @@
 </th:block>
    
 <script>
-  
     $(document).ready(function() {
         $('#example').DataTable(); 
     });
     
+    function deleteUser(id) {
+        if(confirm('Are you sure you want to delete this user?')) {
+            $.post('/admin/users', {action: 'delete', id: id}, function(data) {
+                if(data.success) {
+                    location.reload();
+                } else {
+                    alert(data.message);
+                }
+            }, 'json');
+        }
+    }
 </script>
 
 </body>

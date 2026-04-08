@@ -211,6 +211,21 @@ public class AdminController {
 						    	  arr.put("message", "Name required!");
 						}
 				    	break;
+				    case "delete":
+				    	id=Integer.parseInt(request.getParameter("id"));
+				    	cobj = sourceofincome.findById(id);
+						if(cobj==null)
+						{
+							arr.put("success", 0);
+							arr.put("message", "Not Exists!");
+						}
+						else
+						{
+							sourceofincome.delete(cobj);
+							arr.put("success", 1);
+							arr.put("message", "Deleted Successfully!");
+						}
+				    	break;
 				   
 				}
 				return arr;
@@ -329,6 +344,22 @@ public class AdminController {
 					    	  arr.put("message", "Name required!");
 					}
 			    	break;
+			    case "delete":
+			    	id=Integer.parseInt(request.getParameter("id"));
+			    	cobj= categories.findById(id);
+					if(cobj==null)
+					{
+						arr.put("success", 0);
+						arr.put("message", "Not Exists!");
+					}
+					else
+					{
+						catdocuments.deleteAll(catdocuments.findByCategory(id));
+						categories.delete(cobj);
+						arr.put("success", 1);
+						arr.put("message", "Deleted Successfully!");
+					}
+			    	break;
 			   
 			}
 			return arr;
@@ -415,6 +446,21 @@ public class AdminController {
 				    	  arr.put("message", "Name required!");
 				}
 		    	break;
+		    case "delete":
+		    	id=Integer.parseInt(request.getParameter("id"));
+		    	cobj= documents.findById(id);
+				if(cobj==null)
+				{
+					arr.put("success", 0);
+					arr.put("message", "Not Exists!");
+				}
+				else
+				{
+					documents.delete(cobj);
+					arr.put("success", 1);
+					arr.put("message", "Deleted Successfully!");
+				}
+		    	break;
 		   
 		}
 		return arr;
@@ -499,6 +545,21 @@ public class AdminController {
 			    	}
 					else
 				    	  arr.put("message", "Name required!");
+				}
+		    	break;
+		    case "delete":
+		    	id=Integer.parseInt(request.getParameter("id"));
+		    	cobj= purposeofloans.findById(id);
+				if(cobj==null)
+				{
+					arr.put("success", 0);
+					arr.put("message", "Not Exists!");
+				}
+				else
+				{
+					purposeofloans.delete(cobj);
+					arr.put("success", 1);
+					arr.put("message", "Deleted Successfully!");
 				}
 		    	break;
 		   
@@ -659,6 +720,21 @@ public class AdminController {
 		 					arr.put("message", "Saved Successfully!");
 		 					 
 		 			    	 
+		 		    	break;
+		 		    case "delete":
+		 		    	id=Integer.parseInt(request.getParameter("id"));
+		 		    	cobj= admins.findById(id);
+						if(cobj==null)
+						{
+							arr.put("success", 0);
+							arr.put("message", "Not Exists!");
+						}
+						else
+						{
+							admins.delete(cobj);
+							arr.put("success", 1);
+							arr.put("message", "Deleted Successfully!");
+						}
 		 		    	break;
 		 		     
 		 		}
